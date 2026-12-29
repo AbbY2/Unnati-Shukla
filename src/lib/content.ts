@@ -17,7 +17,7 @@ export const clinic = {
   addressLine: 'Ahmedabad, Gujarat, India',
   hours: 'Mon – Sat · 10:00 AM – 7:00 PM',
   mapEmbed:
-    'https://www.google.com/maps?q=Unnati+Retina+Clinic+Ahmedabad&output=embed',
+    'https://www.google.com/maps?q=Unnati+Retina+Clinic,+Ahmedabad&z=16&output=embed',
   mapLink: 'https://maps.app.goo.gl/cHdMWfTsKHoAtztW6',
 } as const;
 

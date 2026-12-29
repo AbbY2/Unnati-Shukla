@@ -45,21 +45,16 @@ export default function Locations() {
 
           {/* Map */}
           <Reveal delay={0.1}>
-            <div className="relative h-[320px] min-h-[300px] overflow-hidden rounded-3xl glass sm:h-[440px] lg:h-full">
-              <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-page/50 to-transparent" />
-              {/* pulsing pin overlay */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                <span className="relative flex h-4 w-4">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-retina-cyan opacity-70" />
-                  <span className="relative inline-flex h-4 w-4 rounded-full bg-retina-cyan shadow-[0_0_16px_rgba(56,225,255,0.9)]" />
-                </span>
-              </div>
+            <div className="relative h-[360px] min-h-[300px] overflow-hidden rounded-3xl glass sm:h-[440px] lg:h-full">
+              {/* Google's own marker shows the clinic — no decorative overlay pin
+                  (it previously sat at the map centre, over the wrong building). */}
               <iframe
                 title="Unnati Retina Clinic location"
                 src={clinic.mapEmbed}
-                className="h-full w-full [filter:grayscale(0.2)_contrast(1.05)] dark:[filter:invert(0.9)_hue-rotate(180deg)]"
+                className="h-full w-full border-0 [filter:grayscale(0.2)_contrast(1.05)] dark:[filter:invert(0.92)_hue-rotate(180deg)]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
           </Reveal>
