@@ -45,7 +45,7 @@ export default function AIRetinaScan() {
   const done = phase === 'complete';
 
   return (
-    <section className="relative overflow-hidden bg-page py-28 md:py-36">
+    <section className="relative overflow-hidden bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,225,255,0.08),transparent_60%)]" />
       <div className="container-p relative">
         <SectionHeading

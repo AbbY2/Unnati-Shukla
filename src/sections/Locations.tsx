@@ -6,7 +6,7 @@ import { Reveal } from '@/components/ui/Reveal';
 
 export default function Locations() {
   return (
-    <section className="relative bg-page py-28 md:py-36">
+    <section className="relative bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="container-p">
         <SectionHeading
           title={
@@ -22,7 +22,7 @@ export default function Locations() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           {/* Info card */}
           <Reveal>
-            <div className="flex h-full flex-col justify-between rounded-3xl glass-strong p-8">
+            <div className="flex h-full flex-col justify-between rounded-3xl glass-strong p-6 sm:p-8">
               <div>
                 <h3 className="font-display text-2xl text-fg">{clinic.name}</h3>
                 <div className="mt-6 space-y-5 text-sm">
@@ -45,7 +45,7 @@ export default function Locations() {
 
           {/* Map */}
           <Reveal delay={0.1}>
-            <div className="relative h-[380px] overflow-hidden rounded-3xl glass lg:h-full">
+            <div className="relative h-[320px] min-h-[300px] overflow-hidden rounded-3xl glass sm:h-[440px] lg:h-full">
               <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-page/50 to-transparent" />
               {/* pulsing pin overlay */}
               <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">

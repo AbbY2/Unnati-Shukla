@@ -11,9 +11,9 @@ export default function Doctor() {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section id="specialist" className="relative overflow-hidden bg-page py-28 md:py-36">
+    <section id="specialist" className="relative overflow-hidden bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(122,92,255,0.14),transparent_55%)]" />
-      <div className="container-p relative grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="container-p relative grid items-center gap-10 md:gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Portrait */}
         <div ref={ref} className="relative mx-auto w-full max-w-sm">
           {/* particle halo */}

@@ -30,7 +30,7 @@ function Card({ t }: { t: (typeof testimonials)[number] }) {
 export default function Testimonials() {
   const row = [...testimonials, ...testimonials];
   return (
-    <section className="relative overflow-hidden bg-page py-28 md:py-36">
+    <section className="relative overflow-hidden bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="container-p">
         <SectionHeading
           title={

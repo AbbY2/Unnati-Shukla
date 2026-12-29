@@ -35,7 +35,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-alt py-24">
+    <section className="relative overflow-hidden bg-alt py-16 md:py-24">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(56,225,255,0.14),transparent_55%)]" />
       <div className="container-p relative">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">

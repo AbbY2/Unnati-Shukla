@@ -85,7 +85,7 @@ export default function VisionSimulator() {
   const activeMode = visionModes.find((m) => m.id === mode)!;
 
   return (
-    <section id="simulator" className="relative bg-page py-28 md:py-36">
+    <section id="simulator" className="relative bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="container-p">
         <SectionHeading
           title={

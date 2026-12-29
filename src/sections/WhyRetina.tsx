@@ -20,9 +20,9 @@ export default function WhyRetina() {
   const inView = useInView(ref, { once: true, margin: '-20%' });
 
   return (
-    <section className="relative overflow-hidden bg-alt py-28 md:py-40">
+    <section className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-32 lg:py-40">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(122,92,255,0.12),transparent_55%)]" />
-      <div className="container-p relative grid items-center gap-16 lg:grid-cols-2">
+      <div className="container-p relative grid items-center gap-10 md:gap-16 lg:grid-cols-2">
         {/* Left — copy */}
         <div>
           <h2 className="font-display text-4xl font-light leading-[1.05] tracking-tightest text-fg md:text-6xl">

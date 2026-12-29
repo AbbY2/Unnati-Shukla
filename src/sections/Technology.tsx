@@ -44,7 +44,7 @@ const icons: Record<string, React.ReactNode> = {
 
 export default function Technology() {
   return (
-    <section id="technology" className="relative overflow-hidden bg-alt py-28 md:py-36">
+    <section id="technology" className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(14,77,146,0.12),transparent)]" />
       {/* holographic grid */}
       <div

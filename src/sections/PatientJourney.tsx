@@ -39,7 +39,7 @@ export default function PatientJourney() {
   }, [inView]);
 
   return (
-    <section className="relative overflow-hidden bg-alt py-28 md:py-36">
+    <section className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgba(14,77,146,0.16),transparent_55%)]" />
       <div className="container-p relative">
         <SectionHeading

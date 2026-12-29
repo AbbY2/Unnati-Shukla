@@ -61,7 +61,7 @@ export default function Booking() {
   const selectedService = services.find((s) => s.id === data.service);
 
   return (
-    <section id="book" className="relative overflow-hidden bg-alt py-28 md:py-36">
+    <section id="book" className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(122,92,255,0.16),transparent_55%)]" />
       <div className="container-p relative">
         <SectionHeading

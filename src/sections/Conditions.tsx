@@ -18,7 +18,7 @@ export default function Conditions() {
   };
 
   return (
-    <section id="conditions" className="relative bg-page py-28 md:py-36">
+    <section id="conditions" className="relative bg-page py-16 sm:py-20 md:py-28 lg:py-36">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(14,77,146,0.18),transparent_50%)]" />
       <div className="container-p relative">
         <SectionHeading
