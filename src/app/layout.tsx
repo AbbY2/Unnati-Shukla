@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-// Astryx base + component styles first, then our globals so our Tailwind
-// preflight and cinematic styles win the base cascade.
+// Cascade layer order MUST load first (locks reset < base < astryx-base <
+// astryx-theme < components < utilities), then Astryx styles + neutral base
+// tokens, then our globals (Tailwind + brand overrides).
+import './layers.css';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/theme-neutral/theme.css';
 import './globals.css';
 import { Theme } from '@astryxdesign/core/theme';
-import { brandTheme } from '@/lib/astryx-brand-theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import { beVietnamPro } from './fonts';
 import { clinic, doctor } from '@/lib/content';
 import SmoothScroll from '@/components/providers/SmoothScroll';
@@ -92,7 +95,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Theme theme={brandTheme} mode="light">
+        <Theme theme={neutralTheme} mode="light">
           <ThemeProvider>
             <ScrollProgress />
             <CustomCursor />

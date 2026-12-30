@@ -1,9 +1,23 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Theme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import { clinic } from '@/lib/content';
-import MagneticButton from '@/components/ui/MagneticButton';
+import BrandButton from '@/components/ui/BrandButton';
 import { RevealText } from '@/components/ui/Reveal';
+
+const PhoneIcon = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 011-2z" />
+  </svg>
+);
+
+const WhatsAppIcon = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.6-.6-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.7-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.5-.1 1.2z" />
+  </svg>
+);
 
 function scrollToBook() {
   const el = document.querySelector('#book');
@@ -53,19 +67,23 @@ export default function FinalCTA() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <MagneticButton onClick={scrollToBook}>Book Appointment</MagneticButton>
-          <MagneticButton variant="ghost" href={clinic.phoneHref}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 011-2z" />
-            </svg>
-            Call Now
-          </MagneticButton>
-          <MagneticButton variant="ghost" href={clinic.whatsapp} target="_blank">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.6-.6-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.7-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.5-.1 1.2z" />
-            </svg>
-            WhatsApp
-          </MagneticButton>
+          <Theme theme={neutralTheme} mode="dark">
+            <BrandButton size="lg" onClick={scrollToBook}>
+              Book Appointment
+            </BrandButton>
+            <BrandButton variant="secondary" size="lg" href={clinic.phoneHref} icon={PhoneIcon}>
+              Call Now
+            </BrandButton>
+            <BrandButton
+              variant="secondary"
+              size="lg"
+              href={clinic.whatsapp}
+              target="_blank"
+              icon={WhatsAppIcon}
+            >
+              WhatsApp
+            </BrandButton>
+          </Theme>
         </motion.div>
       </div>
     </section>

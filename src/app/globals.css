@@ -3,6 +3,23 @@
 @tailwind utilities;
 
 /* ───────────────────────────────────────────────
+   Astryx brand overrides — unlayered rules beat
+   Astryx's @layer-ed theme tokens, so our medical-
+   blue accent and Be Vietnam Pro font flow into
+   every Astryx component. light-dark() follows the
+   theme's color-scheme (set by <Theme mode>).
+──────────────────────────────────────────────── */
+[data-astryx-theme] {
+  /* Deep medical blue in both modes: dark enough that Astryx auto-picks a
+     white label (contrast), still bright against the near-black hero. */
+  --color-accent: #0e4d92;
+  --color-on-accent: #ffffff;
+  --color-accent-muted: light-dark(#e6f0fb, #0c2a44);
+  --font-family-body: var(--font-sans), system-ui, sans-serif;
+  --font-family-heading: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ───────────────────────────────────────────────
    Theme tokens — dark is the default (:root/.dark),
    .light overrides. Flipped by next-themes (class).
    RGB triplets so Tailwind alpha (text-fg/60) works.

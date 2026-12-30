@@ -1,8 +1,22 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import MagneticButton from '@/components/ui/MagneticButton';
+import { Theme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
+import BrandButton from '@/components/ui/BrandButton';
 import HeroBackground from '@/components/three/HeroBackground';
+
+const ArrowIcon = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M5 12h14M13 6l6 6-6 6"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 function scrollTo(href: string) {
   const el = document.querySelector(href);
@@ -58,15 +72,22 @@ export default function Hero() {
           animate="show"
           className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <MagneticButton onClick={() => scrollTo('#book')}>
-            Book Appointment
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:translate-x-1">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </MagneticButton>
-          <MagneticButton variant="ghost" onClick={() => scrollTo('#journey')}>
-            Explore Retina Journey
-          </MagneticButton>
+          <Theme theme={neutralTheme} mode="dark">
+            <BrandButton
+              size="lg"
+              onClick={() => scrollTo('#book')}
+              endContent={ArrowIcon}
+            >
+              Book Appointment
+            </BrandButton>
+            <BrandButton
+              variant="secondary"
+              size="lg"
+              onClick={() => scrollTo('#journey')}
+            >
+              Explore Retina Journey
+            </BrandButton>
+          </Theme>
         </motion.div>
       </div>
 

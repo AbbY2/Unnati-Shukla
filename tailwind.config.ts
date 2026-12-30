@@ -2,6 +2,11 @@ import type { Config } from 'tailwindcss';
 
 const config: Config = {
   darkMode: 'class',
+  // Astryx ships its own reset.css (@layer reset) — built on the same
+  // principles as Tailwind Preflight and applied document-wide. Disabling
+  // Tailwind's own (unlayered) preflight lets Astryx's layered component
+  // styles win the cascade; our unlayered utilities still override both.
+  corePlugins: { preflight: false },
   content: [
     './src/app/**/*.{ts,tsx}',
     './src/components/**/*.{ts,tsx}',
