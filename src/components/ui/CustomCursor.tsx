@@ -57,12 +57,12 @@ export default function CustomCursor() {
     <>
       <div
         ref={dot}
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-retina-cyan"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-accent"
         style={{ boxShadow: '0 0 12px 2px rgba(56,225,255,0.9)' }}
       />
       <div
         ref={ring}
-        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[9998] h-10 w-10 rounded-full border border-retina-cyan/50 transition-[width,height,background,border-color] duration-300"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[9998] h-10 w-10 rounded-full border border-accent/50 transition-[width,height,background,border-color] duration-300"
       />
       <style jsx global>{`
         .cursor-ring.cursor-hovering {

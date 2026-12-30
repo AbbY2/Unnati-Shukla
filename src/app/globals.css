@@ -2,89 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ───────────────────────────────────────────────
-   Astryx brand overrides — unlayered rules beat
-   Astryx's @layer-ed theme tokens, so our medical-
-   blue accent and Be Vietnam Pro font flow into
-   every Astryx component. light-dark() follows the
-   theme's color-scheme (set by <Theme mode>).
-──────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════
+   LIVING ATLAS OF SIGHT — design tokens
+   The clinic as a living ophthalmic atlas: ink linework on warm
+   archival paper, a faint measurement grid, one reserved clinical-
+   blue accent for whatever is "alive", one reserved vermilion signal
+   for urgency. Light (printed plate) is the default; dark is the
+   lamp-lit specimen plate for dramatic sections.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Astryx brand overrides — unlayered rules beat Astryx's @layer-ed
+   tokens, so the clinical-blue accent + Be Vietnam Pro flow into
+   every Astryx button / input / field. */
 [data-astryx-theme] {
-  /* Deep medical blue in both modes: dark enough that Astryx auto-picks a
-     white label (contrast), still bright against the near-black hero. */
   --color-accent: #0e4d92;
   --color-on-accent: #ffffff;
-  --color-accent-muted: light-dark(#e6f0fb, #0c2a44);
+  --color-accent-muted: light-dark(#e9eff6, #10212f);
   --font-family-body: var(--font-sans), system-ui, sans-serif;
   --font-family-heading: var(--font-sans), system-ui, sans-serif;
+  --radius-field: 12px;
 }
 
-/* ───────────────────────────────────────────────
-   Theme tokens — dark is the default (:root/.dark),
-   .light overrides. Flipped by next-themes (class).
-   RGB triplets so Tailwind alpha (text-fg/60) works.
-──────────────────────────────────────────────── */
+/* ── LIGHT = default: a plate printed on warm ivory ── */
 :root,
-.dark,
-.force-dark {
-  color-scheme: dark;
-  --font-display: var(--font-sans);
-
-  --fg: 234 243 251; /* near-white text */
-  --page: 10 18 32; /* #0A1220 base bg */
-  --alt: 4 16 31; /* #04101F alternate bg */
-
-  --glass-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 40px -14px rgba(0, 0, 0, 0.55);
-
-  --glass-strong-grad: linear-gradient(135deg, rgba(14, 77, 146, 0.28), rgba(7, 26, 51, 0.5));
-  --glass-strong-border: rgba(92, 200, 255, 0.18);
-  --glass-strong-shadow: 0 10px 50px -18px rgba(0, 0, 0, 0.6);
-
-  --text-grad: linear-gradient(110deg, #ffffff 0%, #9fe4ff 40%, #7a5cff 100%);
-  --text-grad-cyan: linear-gradient(110deg, #38e1ff, #7a5cff);
-
-  --eyebrow: rgba(56, 225, 255, 0.85);
-  --hairline: rgba(255, 255, 255, 0.15);
-  --ring: #38e1ff;
-
-  /* Theme-aware accent text: bright on dark, deep on light */
-  --accent: 56 225 255; /* retina cyan */
-  --accent-emerald: 37 224 164;
-
-  --btn-ghost-border: rgba(255, 255, 255, 0.15);
-  --btn-ghost-bg: rgba(255, 255, 255, 0.03);
-}
-
 .light {
   color-scheme: light;
 
-  --fg: 13 27 46; /* #0D1B2E deep slate — 4.5:1+ on white */
-  --page: 255 255 255; /* clean white */
-  --alt: 240 245 251; /* #F0F5FB very light blue-gray */
+  --fg: 24 33 42;        /* #18212A deep blue-slate ink — ~13:1 on paper */
+  --fg-soft: 74 86 96;   /* #4A5660 secondary ink — ~6:1 on paper */
+  --page: 245 240 230;   /* #F5F0E6 warm archival ivory */
+  --alt: 236 229 214;    /* #ECE5D6 deeper plate */
+  --bright: 251 248 241; /* #FBF8F1 bright plate (cards) */
 
-  --glass-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.55));
-  --glass-border: rgba(14, 77, 146, 0.14);
-  --glass-shadow: 0 16px 44px -22px rgba(14, 77, 146, 0.28);
+  --accent: 14 77 146;        /* #0E4D92 clinical blue — the reserved "alive" hue */
+  --accent-live: 20 114 192;  /* #1472C0 luminous active linework */
+  --signal: 178 58 16;        /* #B23A10 vermilion — reserved for urgency */
 
-  --glass-strong-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(233, 242, 251, 0.78));
-  --glass-strong-border: rgba(14, 77, 146, 0.16);
-  --glass-strong-shadow: 0 20px 50px -24px rgba(14, 77, 146, 0.3);
+  --line: rgba(24, 33, 42, 0.14);        /* engraved hairline / grid */
+  --line-strong: rgba(24, 33, 42, 0.30); /* drawn stroke */
+  --ink-shadow: 0 26px 64px -34px rgba(24, 33, 42, 0.45);
+  --ink-shadow-sm: 0 14px 36px -22px rgba(24, 33, 42, 0.34);
 
-  --text-grad: linear-gradient(110deg, #0e4d92 0%, #1493b8 45%, #7a5cff 100%);
-  --text-grad-cyan: linear-gradient(110deg, #0e7fa8, #6e4df0);
-
-  --eyebrow: #0a6a8e;
-  --hairline: rgba(14, 77, 146, 0.18);
+  --hairline: var(--line);
   --ring: #0e4d92;
 
-  /* Deeper accents for strong contrast on white (headline emphasis + links) */
-  --accent: 8 92 122; /* deep teal — ~6:1 on white */
-  --accent-emerald: 11 102 72; /* deep green */
+  --font-display: var(--font-display), Georgia, serif;
+}
 
-  --btn-ghost-border: rgba(14, 77, 146, 0.22);
-  --btn-ghost-bg: rgba(14, 77, 146, 0.04);
+/* ── DARK = lamp-lit specimen plate (dramatic sections + toggle) ── */
+.dark,
+.force-dark {
+  color-scheme: dark;
+
+  --fg: 237 229 213;     /* #EDE5D5 warm ivory ink on dark */
+  --fg-soft: 165 168 158; /* #A5A89E muted */
+  --page: 17 23 27;      /* #11171B deep specimen ink */
+  --alt: 12 17 20;       /* #0C1114 */
+  --bright: 24 31 36;    /* #181F24 raised ink plate */
+
+  --accent: 101 182 240;      /* #65B6F0 luminous clinical blue on ink */
+  --accent-live: 142 206 247;
+  --signal: 227 123 74;       /* #E37B4A */
+
+  --line: rgba(237, 229, 213, 0.14);
+  --line-strong: rgba(237, 229, 213, 0.28);
+  --ink-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.7);
+  --ink-shadow-sm: 0 16px 40px -22px rgba(0, 0, 0, 0.6);
+
+  --hairline: var(--line);
+  --ring: #65b6f0;
+
+  --font-display: var(--font-display), Georgia, serif;
 }
 
 * {
@@ -116,79 +104,128 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Browser surfaces themed from the palette, not left at defaults */
 ::selection {
-  background: rgba(56, 225, 255, 0.28);
-  color: #04101f;
+  background: rgba(14, 77, 146, 0.18);
+  color: rgb(var(--fg));
+}
+.dark ::selection,
+.force-dark ::selection {
+  background: rgba(101, 182, 240, 0.26);
+  color: #fff;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 11px;
 }
 ::-webkit-scrollbar-track {
   background: rgb(var(--alt));
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#0e4d92, #38e1ff);
+  background: rgb(var(--fg) / 0.26);
+  border: 3px solid rgb(var(--alt));
   border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--fg) / 0.42);
+}
+html {
+  scrollbar-color: rgb(var(--fg) / 0.26) rgb(var(--alt));
 }
 
 /* Visible keyboard focus (a11y) */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 @layer components {
   .container-p {
-    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-16;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-6 md:px-10 lg:px-16;
   }
 
+  /* ── Atlas plate: a sheet of bright paper. Elevation declared once —
+     hairline border at rest, ink shadow only on hover. (Old .glass
+     class names across the site inherit this new material.) ── */
+  .plate,
   .glass {
-    /* Elevation declared once: hairline border at rest, shadow only on hover
-       (avoids the "ghost card" — a 1px border under a wide soft shadow). */
-    background: var(--glass-grad);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgb(var(--bright));
+    border: 1px solid var(--line);
+    border-radius: 14px;
   }
-
+  .plate-raised,
   .glass-strong {
-    background: var(--glass-strong-grad);
-    border: 1px solid var(--glass-strong-border);
-    box-shadow: var(--glass-strong-shadow);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    background: rgb(var(--bright));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--ink-shadow-sm);
   }
 
-  /* Headline emphasis: carried by weight + a single themed accent (no gradient
-     text). Emphasis comes from the weight step over the light heading base. */
+  /* Deep-ink specimen plate for dramatic passages */
+  .plate-ink {
+    background: rgb(var(--alt));
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+  }
+
+  /* ── Measurement grid: the atlas's own printed canvas ── */
+  .grid-atlas {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  .grid-atlas-fine {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* ── Atlas annotation label: specimen/measurement register ── */
+  .atlas-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgb(var(--fg-soft));
+  }
+  .atlas-label-accent {
+    color: rgb(var(--accent));
+  }
+
+  /* Emphasis = serif italic in the reserved accent (NOT gradient text).
+     Legacy .text-gradient / .text-gradient-cyan spans adopt this. */
+  .ink-emphasis,
   .text-gradient,
   .text-gradient-cyan {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
     color: rgb(var(--accent));
-    font-weight: 500;
   }
 
   .hairline {
     @apply h-px w-full;
-    background: linear-gradient(to right, transparent, var(--hairline), transparent);
+    background: linear-gradient(to right, transparent, var(--line-strong), transparent);
   }
 
+  /* Legacy magnetic buttons (kept for any non-Astryx CTA) retuned to atlas */
   .btn-magnetic {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-transform duration-300 will-change-transform;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium transition-transform duration-300 will-change-transform;
   }
-
   .btn-primary {
     @apply btn-magnetic text-white;
-    background: linear-gradient(110deg, #0e4d92, #38e1ff);
-    box-shadow: 0 10px 40px -12px rgba(56, 225, 255, 0.6);
+    background: rgb(var(--accent));
+    box-shadow: var(--ink-shadow-sm);
   }
-
   .btn-ghost {
     @apply btn-magnetic;
     color: rgb(var(--fg) / 0.9);
-    border: 1px solid var(--btn-ghost-border);
-    background: var(--btn-ghost-bg);
+    border: 1px solid var(--line-strong);
+    background: transparent;
   }
 }
 
@@ -199,6 +236,52 @@ html.lenis body {
   }
   .perspective {
     perspective: 1200px;
+  }
+  /* Self-drawing linework: set --len via JS/inline to the path length */
+  .draw-path {
+    stroke-dasharray: var(--len, 1);
+    stroke-dashoffset: var(--len, 1);
+  }
+}
+
+/* Linework draw-on, used by inline styles on SVG paths */
+@keyframes draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scan-x {
+  0%,
+  100% {
+    transform: translateX(-46%);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(46%);
+  }
+}
+@keyframes atlas-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
   }
 }
 

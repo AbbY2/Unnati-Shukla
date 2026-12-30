@@ -1,20 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Theme } from '@astryxdesign/core/theme';
-import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import BrandButton from '@/components/ui/BrandButton';
-import HeroBackground from '@/components/three/HeroBackground';
+import AtlasEye from '@/components/atlas/AtlasEye';
 
 const ArrowIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M5 12h14M13 6l6 6-6 6"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -26,12 +18,12 @@ function scrollTo(href: string) {
   else el.scrollIntoView({ behavior: 'smooth' });
 }
 
-const line = {
-  hidden: { opacity: 0, y: 40 },
+const rise = {
+  hidden: { opacity: 0, y: 26 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 1, delay: 1.1 + i * 0.14, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.23, 1, 0.32, 1] as const },
   }),
 };
 
@@ -39,76 +31,79 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="force-dark isolate relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-medical-deepnavy"
+      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-page pb-16 pt-28 md:pb-20"
     >
-      {/* Full-bleed hero background: looping video (with live-eye fallback) */}
-      <HeroBackground />
+      {/* the plate's own measurement canvas */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-[0.6] [mask-image:radial-gradient(120%_120%_at_50%_30%,black,transparent_78%)]" />
 
-      {/* Headline block */}
-      <div className="container-p relative z-10 mt-10 flex flex-col items-center text-center">
-        <h1 className="max-w-6xl font-display text-[2.8rem] font-light leading-[0.98] tracking-tightest text-white [text-shadow:0_2px_30px_rgba(4,16,31,0.45)] sm:text-6xl md:text-7xl lg:text-[5.8rem]">
-          <motion.span custom={0} variants={line} initial="hidden" animate="show" className="block">
-            Every Vision Has A Story.
-          </motion.span>
-          <motion.span custom={1} variants={line} initial="hidden" animate="show" className="block">
-            <span className="text-gradient italic">We Help Protect It.</span>
-          </motion.span>
-        </h1>
-
-        <motion.p
-          custom={2}
-          variants={line}
-          initial="hidden"
-          animate="show"
-          className="mt-7 max-w-xl text-balance text-base text-white/85 [text-shadow:0_1px_16px_rgba(4,16,31,0.55)] md:text-lg"
-        >
-          Advanced Retina Care · Expert Vitreoretinal Surgery · Personalised Treatment
-        </motion.p>
-
-        <motion.div
-          custom={3}
-          variants={line}
-          initial="hidden"
-          animate="show"
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
-        >
-          <Theme theme={neutralTheme} mode="dark">
-            <BrandButton
-              size="lg"
-              onClick={() => scrollTo('#book')}
-              endContent={ArrowIcon}
-            >
-              Book Appointment
-            </BrandButton>
-            <BrandButton
-              variant="secondary"
-              size="lg"
-              onClick={() => scrollTo('#journey')}
-            >
-              Explore Retina Journey
-            </BrandButton>
-          </Theme>
-        </motion.div>
+      {/* corner specimen marks */}
+      <div aria-hidden className="pointer-events-none absolute left-5 top-24 hidden sm:block md:left-10 lg:left-16">
+        <span className="atlas-label">Unnati Retina Clinic · Ahmedabad</span>
       </div>
 
-      {/* Scroll hint */}
-      <motion.button
+      <div className="container-p relative z-10 grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-6">
+        {/* ── headline column ── */}
+        <div className="order-2 lg:order-1">
+          <motion.p custom={0} variants={rise} initial="hidden" animate="show" className="atlas-label atlas-label-accent mb-6">
+            Fig. 1 — The anatomy of sight
+          </motion.p>
+
+          <h1 className="font-display text-[2.6rem] font-normal leading-[1.02] tracking-tighter text-fg sm:text-[3.4rem] md:text-6xl lg:text-[4.3rem]">
+            <motion.span custom={1} variants={rise} initial="hidden" animate="show" className="block">
+              Every vision has a story.
+            </motion.span>
+            <motion.span custom={2} variants={rise} initial="hidden" animate="show" className="block italic text-accent">
+              We help protect it.
+            </motion.span>
+          </h1>
+
+          <motion.p custom={3} variants={rise} initial="hidden" animate="show" className="mt-7 max-w-lg text-pretty text-base leading-relaxed text-fg-soft md:text-lg">
+            Dr. Unnati Shukla, vitreoretinal surgeon in Ahmedabad — ten years, 4,000+ retina
+            surgeries and 50+ diagnostic systems devoted to a single purpose: your sight.
+          </motion.p>
+
+          <motion.div custom={4} variants={rise} initial="hidden" animate="show" className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BrandButton size="lg" onClick={() => scrollTo('#book')} endContent={ArrowIcon}>
+              Book Appointment
+            </BrandButton>
+            <BrandButton variant="ghost" size="lg" onClick={() => scrollTo('#journey')}>
+              Explore the retina journey
+            </BrandButton>
+          </motion.div>
+
+          <motion.div custom={5} variants={rise} initial="hidden" animate="show" className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="atlas-label">MS</span>
+            <span className="text-fg/20">·</span>
+            <span className="atlas-label">DNB</span>
+            <span className="text-fg/20">·</span>
+            <span className="atlas-label">Fellowship — Vitreoretinal Surgery</span>
+          </motion.div>
+        </div>
+
+        {/* ── eye plate column ── */}
+        <div className="relative order-1 mx-auto w-full max-w-[460px] lg:order-2 lg:max-w-none">
+          <div className="relative aspect-square [animation:atlas-float_8s_ease-in-out_infinite]">
+            <AtlasEye />
+          </div>
+          <span className="atlas-label absolute -bottom-1 right-2 hidden md:block">Plate I — Horizontal section</span>
+        </div>
+      </div>
+
+      {/* scroll hint */}
+      <button
         onClick={() => scrollTo('#journey')}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40"
+        className="group absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-fg-soft"
         aria-label="Scroll down"
       >
-        <span className="text-[0.65rem] uppercase tracking-[0.3em]">Scroll</span>
-        <span className="relative flex h-9 w-5 justify-center rounded-full border border-white/20">
+        <span className="atlas-label">Scroll</span>
+        <span className="relative flex h-9 w-5 justify-center rounded-full border border-fg/25">
           <motion.span
-            animate={{ y: [3, 14, 3], opacity: [1, 0.2, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="mt-1.5 h-1.5 w-1 rounded-full bg-retina-cyan"
+            animate={{ y: [3, 13, 3], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+            className="mt-1.5 h-1.5 w-1 rounded-full bg-accent"
           />
         </span>
-      </motion.button>
+      </button>
     </section>
   );
 }

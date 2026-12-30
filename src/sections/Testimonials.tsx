@@ -5,22 +5,25 @@ import { SectionHeading } from '@/components/ui/Section';
 
 function Card({ t }: { t: (typeof testimonials)[number] }) {
   return (
-    <figure className="mx-3 flex w-[85vw] max-w-[380px] shrink-0 flex-col rounded-3xl glass p-7">
-      <div className="mb-4 flex gap-1 text-accent">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <svg key={i} width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.3l7.1-1z" />
-          </svg>
-        ))}
+    <figure className="plate mx-3 flex w-[85vw] max-w-[380px] shrink-0 flex-col p-7">
+      <div className="flex items-start justify-between">
+        <span aria-hidden className="font-display text-5xl leading-none text-accent/30">&ldquo;</span>
+        <div className="mt-1 flex gap-1 text-accent">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.3l7.1-1z" />
+            </svg>
+          ))}
+        </div>
       </div>
-      <blockquote className="flex-1 text-sm leading-relaxed text-fg/75">“{t.text}”</blockquote>
-      <figcaption className="mt-6 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-retina-cyan/40 to-retina-purple/40 text-sm font-medium text-white">
+      <blockquote className="-mt-2 flex-1 text-[0.95rem] leading-relaxed text-fg-soft">{t.text}</blockquote>
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 font-display text-sm font-medium text-accent">
           {t.name.charAt(0)}
         </span>
         <span>
           <span className="block text-sm font-medium text-fg">{t.name}</span>
-          <span className="block text-xs text-fg/65">{t.location}</span>
+          <span className="atlas-label block text-[0.6rem]">{t.location}</span>
         </span>
       </figcaption>
     </figure>
@@ -37,7 +40,7 @@ export default function Testimonials() {
             <>
               Stories of vision,
               <br />
-              <span className="text-gradient italic">restored.</span>
+              <span className="font-display italic text-accent">restored.</span>
             </>
           }
         />

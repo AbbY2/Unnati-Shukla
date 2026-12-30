@@ -178,7 +178,7 @@ export const stats = [
   { value: 10, suffix: '', label: 'Years of Experience' },
   { value: 15000, suffix: '+', label: 'Patients Treated' },
   { value: 4000, suffix: '+', label: 'Retina Surgeries' },
-  { value: 6, suffix: '+', label: 'Advanced Diagnostic Systems' },
+  { value: 50, suffix: '+', label: 'Advanced Diagnostic Systems' },
 ];
 
 export const journeySteps = [

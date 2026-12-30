@@ -28,7 +28,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return (
     <span ref={ref} className="tabular-nums">
       {display}
-      {suffix}
+      <span className="text-accent">{suffix}</span>
     </span>
   );
 }
@@ -36,17 +36,17 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export default function Stats() {
   return (
     <section className="relative overflow-hidden bg-alt py-16 md:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(56,225,255,0.14),transparent_55%)]" />
       <div className="container-p relative">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="font-display text-4xl font-light text-gradient-cyan md:text-6xl">
+        <div className="plate-raised grid grid-cols-2 overflow-hidden md:grid-cols-4">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`px-5 py-8 text-center md:py-10 ${i % 2 === 1 ? 'border-l border-line' : ''} ${i >= 2 ? 'border-t border-line md:border-t-0' : ''} ${i === 2 ? 'md:border-l' : ''} ${i === 3 ? 'md:border-l' : ''}`}
+            >
+              <div className="font-display text-4xl font-medium leading-none tracking-tight text-fg md:text-6xl">
                 <Counter value={s.value} suffix={s.suffix} />
               </div>
-              <div className="mx-auto mt-3 max-w-[9rem] text-xs uppercase tracking-wider text-fg/65 md:text-sm">
-                {s.label}
-              </div>
+              <div className="atlas-label mx-auto mt-4 max-w-[9rem]">{s.label}</div>
             </div>
           ))}
         </div>

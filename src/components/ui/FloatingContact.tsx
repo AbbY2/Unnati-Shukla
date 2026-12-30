@@ -12,7 +12,7 @@ const WhatsAppGlyph = (
 );
 
 const CallGlyph = (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38E1FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M4 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 011-2z" />
   </svg>
 );
@@ -48,7 +48,7 @@ export default function FloatingContact() {
             href={clinic.phoneHref}
             label="Call"
             icon={CallGlyph}
-            className="!h-14 !w-14 !rounded-full glass-strong shadow-glass transition-transform hover:scale-110"
+            className="plate-raised !h-14 !w-14 !rounded-full !text-accent shadow-atlas transition-transform hover:scale-110"
           />
         </motion.div>
       )}

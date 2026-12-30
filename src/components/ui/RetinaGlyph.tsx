@@ -1,54 +1,51 @@
 'use client';
 
-// A compact stylised retina used inside condition cards / modals.
-// `affected` highlights a damaged region; `treated` shows the healed state.
+// Engraved retina specimen used in condition cards / modals / timeline.
+// Ink linework (currentColor from a `text-fg` parent); the affected/treated
+// region is drawn in the single reserved accent.
 export default function RetinaGlyph({
-  accent,
   affected = false,
   treated = false,
   className = '',
 }: {
-  accent: string;
+  accent?: string;
   affected?: boolean;
   treated?: boolean;
   className?: string;
 }) {
   return (
-    <svg viewBox="0 0 200 200" className={className} aria-hidden>
-      <defs>
-        <radialGradient id={`fund-${accent}`} cx="50%" cy="50%">
-          <stop offset="0%" stopColor="#ffd9a8" stopOpacity={treated ? 0.9 : 0.6} />
-          <stop offset="60%" stopColor="#d98a5c" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#7a2f2f" stopOpacity="0.08" />
-        </radialGradient>
-      </defs>
-      <circle cx="100" cy="100" r="96" fill={`url(#fund-${accent})`} />
+    <svg viewBox="0 0 200 200" className={`text-fg ${className}`} aria-hidden fill="none">
+      {/* fundus field */}
+      <circle cx="100" cy="100" r="94" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.4" />
       {/* vessels */}
-      <g stroke="#c9483a" strokeWidth="2.4" fill="none" opacity="0.75" strokeLinecap="round">
+      <g stroke="currentColor" strokeWidth="2" opacity="0.6" strokeLinecap="round">
         <path d="M100,100 C80,70 60,55 30,45" />
         <path d="M100,100 C120,72 150,60 175,52" />
         <path d="M100,100 C85,135 70,160 45,175" />
         <path d="M100,100 C120,140 140,160 165,172" />
       </g>
       {/* optic disc */}
-      <circle cx="100" cy="100" r="12" fill="#ffeec4" opacity="0.7" />
+      <circle cx="100" cy="100" r="11" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.3" />
       {/* macula */}
-      <circle cx="132" cy="112" r="16" fill="#a83c2c" opacity="0.3" />
+      <circle cx="132" cy="112" r="15" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.1" strokeDasharray="2 5" />
 
-      {/* affected region */}
+      {/* affected region — reserved accent */}
       {affected && !treated && (
-        <>
-          <circle cx="132" cy="112" r="24" fill={accent} opacity="0.28">
-            <animate attributeName="r" values="20;28;20" dur="2.4s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.4;0.15;0.4" dur="2.4s" repeatCount="indefinite" />
+        <g className="text-accent">
+          <circle cx="132" cy="112" r="22" fill="currentColor" fillOpacity="0.16">
+            <animate attributeName="r" values="18;26;18" dur="2.6s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="0.22;0.08;0.22" dur="2.6s" repeatCount="indefinite" />
           </circle>
-          <circle cx="132" cy="112" r="30" fill="none" stroke={accent} strokeWidth="1.5" opacity="0.5" />
-        </>
+          <circle cx="132" cy="112" r="28" fill="none" stroke="currentColor" strokeWidth="1.4" strokeOpacity="0.5" />
+        </g>
       )}
       {treated && (
-        <circle cx="132" cy="112" r="18" fill="none" stroke={accent} strokeWidth="2" opacity="0.7">
-          <animate attributeName="opacity" values="0.7;0.3;0.7" dur="3s" repeatCount="indefinite" />
-        </circle>
+        <g className="text-accent">
+          <circle cx="132" cy="112" r="6" fill="currentColor" />
+          <circle cx="132" cy="112" r="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeOpacity="0.6">
+            <animate attributeName="stroke-opacity" values="0.6;0.25;0.6" dur="3s" repeatCount="indefinite" />
+          </circle>
+        </g>
       )}
     </svg>
   );

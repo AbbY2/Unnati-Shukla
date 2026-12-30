@@ -9,7 +9,7 @@ import '@astryxdesign/theme-neutral/theme.css';
 import './globals.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
-import { beVietnamPro } from './fonts';
+import { beVietnamPro, spectral, splineMono } from './fonts';
 import { clinic, doctor } from '@/lib/content';
 import SmoothScroll from '@/components/providers/SmoothScroll';
 import ThemeProvider from '@/components/providers/ThemeProvider';
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#04101f',
+  themeColor: '#f5f0e6',
   width: 'device-width',
   initialScale: 1,
 };
@@ -87,10 +87,26 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={beVietnamPro.variable}
+      className={`${beVietnamPro.variable} ${spectral.variable} ${splineMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
+        {/* DIRECTION CONTRACT — emitted as a real HTML comment (JSX comments are
+           stripped at compile), first child of <body>, so it survives the build. */}
+        <div
+          hidden
+          dangerouslySetInnerHTML={{
+            __html: `<!--
+DIRECTION CONTRACT · Living Atlas of Sight · seed: unnati-retina-v1
+THESIS: The clinic as a living ophthalmic atlas — ink linework on warm archival paper, alive with motion. Refuses the glowing-iris-on-black rut every eye clinic ships (and this site used to be).
+OWN-WORLD: Warm ivory ground + deep blue-slate ink; one reserved clinical-blue "alive" accent; one reserved vermilion urgency signal; faint measurement grid; Spectral serif display, Be Vietnam Pro UI, Spline Sans Mono specimen labels; engraved hairline plates.
+STORY: A visitor facing sight loss reads authority + intricate care, and books / calls / WhatsApps with confidence.
+FIRST VIEWPORT: Ivory plate under a measurement grid; a continuous optic-nerve/vessel line draws itself across an engraved eye cross-section and "wakes" the atlas; serif headline with italic emphasis; specimen labels; primary Book action framed in accent.
+FORM: ophthalmic/anatomical atlas plate (grounded #6 of 7), raised by emission-rail (measured spine), menagerie (one alive accent), nixie (odometer stats), neon (self-drawing hero line), ben-day (signal reserve).
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

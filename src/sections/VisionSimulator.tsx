@@ -93,7 +93,7 @@ export default function VisionSimulator() {
             <>
               See through
               <br />
-              <span className="text-gradient italic">their eyes.</span>
+              <span className="font-display italic text-accent">their eyes.</span>
             </>
           }
           subtitle="Drag the slider to compare healthy vision with how different retinal conditions can change the world — and why early care matters."
@@ -149,7 +149,7 @@ export default function VisionSimulator() {
                 onMouseDown={() => (dragging.current = true)}
                 onTouchStart={() => {}}
                 aria-label="Drag to compare"
-                className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 cursor-ew-resize items-center justify-center rounded-full bg-white text-medical-navy shadow-lg"
+                className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 cursor-ew-resize items-center justify-center rounded-full bg-bright text-accent shadow-atlas"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M8 7l-4 5 4 5M16 7l4 5-4 5" />

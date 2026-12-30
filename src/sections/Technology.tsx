@@ -45,27 +45,17 @@ const icons: Record<string, React.ReactNode> = {
 export default function Technology() {
   return (
     <section id="technology" className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(14,77,146,0.12),transparent)]" />
-      {/* holographic grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(56,225,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(56,225,255,0.5) 1px,transparent 1px)',
-          backgroundSize: '64px 64px',
-          maskImage: 'radial-gradient(circle at 50% 40%, black, transparent 75%)',
-        }}
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-40 [mask-image:radial-gradient(90%_70%_at_50%_30%,black,transparent_80%)]" />
       <div className="container-p relative">
         <SectionHeading
           title={
             <>
               World-class imaging.
               <br />
-              <span className="text-gradient italic">Diagnosis you can trust.</span>
+              <span className="font-display italic text-accent">Diagnosis you can trust.</span>
             </>
           }
-          subtitle="A holographic suite of precision instruments that see your retina in extraordinary detail — layer by layer, vessel by vessel."
+          subtitle="A suite of precision instruments that reads your retina in extraordinary detail — layer by layer, vessel by vessel."
         />
 
         <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -73,44 +63,26 @@ export default function Technology() {
             <Reveal key={t.id} delay={(i % 3) * 0.08}>
               <div
                 data-cursor="hover"
-                className="group relative h-full overflow-hidden rounded-3xl glass p-7 transition-[transform,border-color,box-shadow] duration-300 ease-out-strong hover:-translate-y-1.5 hover:border-retina-cyan/40 hover:shadow-glow"
+                className="plate group relative h-full overflow-hidden p-7 transition-[transform,border-color,box-shadow] duration-300 ease-out-strong hover:-translate-y-1.5 hover:border-accent/30 hover:shadow-lift"
               >
-                {/* scanning beam on hover */}
+                {/* scan-line sweep on hover (these are imaging instruments) */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <div className="absolute -inset-x-4 top-0 h-24 -translate-y-full bg-gradient-to-b from-retina-cyan/25 to-transparent blur-md transition-transform duration-[1600ms] ease-in-out group-hover:translate-y-[400%]" />
+                  <div className="absolute -inset-x-2 top-0 h-px -translate-y-full bg-accent/60 transition-transform duration-[1800ms] ease-in-out group-hover:translate-y-[2000%]" />
                 </div>
 
-                <div className="relative flex items-start justify-between">
-                  <svg
-                    width="48"
-                    height="48"
-                    viewBox="0 0 48 48"
-                    fill="none"
-                    stroke="url(#techgrad)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-accent"
-                  >
-                    <defs>
-                      <linearGradient id="techgrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#38E1FF" />
-                        <stop offset="100%" stopColor="#7A5CFF" />
-                      </linearGradient>
-                    </defs>
+                <div className="relative flex items-start justify-between gap-3">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-accent">
                     {icons[t.id]}
                   </svg>
-                  <span className="rounded-full border border-fg/10 px-3 py-1 text-[0.6rem] uppercase tracking-[0.2em] text-fg/60">
-                    {t.name}
-                  </span>
+                  <span className="atlas-label border-b border-line pb-1">{t.name}</span>
                 </div>
 
-                <h3 className="relative mt-6 font-display text-xl font-normal text-fg">{t.full}</h3>
-                <p className="relative mt-2 text-sm text-fg/65">{t.blurb}</p>
+                <h3 className="relative mt-6 font-display text-xl font-medium text-fg">{t.full}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-fg-soft">{t.blurb}</p>
 
-                {/* corner brackets — holographic UI */}
-                <span className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-retina-cyan/40" />
-                <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-retina-cyan/40" />
+                {/* registration marks */}
+                <span className="pointer-events-none absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-accent/35 transition-colors duration-300 group-hover:border-accent/70" />
+                <span className="pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-accent/35 transition-colors duration-300 group-hover:border-accent/70" />
               </div>
             </Reveal>
           ))}

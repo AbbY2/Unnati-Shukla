@@ -28,35 +28,36 @@ function scrollToBook() {
 
 export default function FinalCTA() {
   return (
-    <section className="force-dark relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-medical-deepnavy">
-      {/* massive glowing retina */}
+    <section className="force-dark relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-alt">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgb(24_31_36),rgb(12_17_20))]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-30 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent_80%)]" />
+
+      {/* engraved iris target — slow rotation */}
       <motion.div
-        initial={{ scale: 0.7, opacity: 0 }}
+        initial={{ scale: 0.8, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[112vmin] w-[112vmin] -translate-x-1/2 -translate-y-1/2"
       >
-        <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(56,225,255,0.25),rgba(122,92,255,0.12)_40%,transparent_62%)]" />
-        <div className="absolute inset-0 animate-[spin_40s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent,rgba(56,225,255,0.15),transparent,rgba(122,92,255,0.15),transparent)] mask-fade-b" />
+        <svg viewBox="0 0 400 400" className="h-full w-full animate-[spin_90s_linear_infinite] text-fg" fill="none">
+          {[196, 150, 104, 60].map((r, i) => (
+            <circle key={r} cx="200" cy="200" r={r} stroke="currentColor" strokeOpacity={0.12 + i * 0.03} strokeWidth="1" />
+          ))}
+          <circle cx="200" cy="200" r="150" className="text-accent" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 10" />
+          {Array.from({ length: 72 }).map((_, i) => {
+            const a = (i / 72) * Math.PI * 2;
+            const f = (n: number) => n.toFixed(2);
+            return <line key={i} x1={f(200 + Math.cos(a) * 196)} y1={f(200 + Math.sin(a) * 196)} x2={f(200 + Math.cos(a) * (i % 6 === 0 ? 184 : 190))} y2={f(200 + Math.sin(a) * (i % 6 === 0 ? 184 : 190))} stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />;
+          })}
+        </svg>
       </motion.div>
 
-      {/* flowing particles */}
-      {Array.from({ length: 24 }).map((_, i) => (
-        <motion.span
-          key={i}
-          className="pointer-events-none absolute h-1 w-1 rounded-full bg-retina-cyan/70"
-          style={{ left: `${(i * 41) % 100}%`, top: `${(i * 67) % 100}%` }}
-          animate={{ y: [0, -40, 0], opacity: [0, 1, 0] }}
-          transition={{ duration: 4 + (i % 5), repeat: Infinity, delay: i * 0.2 }}
-        />
-      ))}
-
       <div className="container-p relative z-10 text-center">
-        <h2 className="font-display text-4xl font-light leading-[1.05] tracking-tightest text-white md:text-6xl lg:text-7xl">
-          <RevealText text="Protect Your Vision." className="block" />
-          <span className="mt-2 block text-gradient italic">
-            <RevealText text="Trust Retina Experts." delay={0.2} />
+        <h2 className="font-display text-4xl font-normal leading-[1.05] tracking-tight text-fg md:text-6xl lg:text-7xl">
+          <RevealText text="Protect your vision." className="block" />
+          <span className="mt-2 block font-display italic text-accent">
+            <RevealText text="Trust retina experts." delay={0.2} />
           </span>
         </h2>
 

@@ -46,33 +46,34 @@ const iconSocials = [
 
 export default function Footer() {
   return (
-    <footer className="force-dark relative overflow-hidden border-t border-white/10 bg-ink pt-20">
-      <div className="container-p">
+    <footer className="force-dark relative overflow-hidden border-t border-line bg-alt pt-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-20" />
+      <div className="container-p relative">
         <div className="grid gap-12 pb-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="relative flex h-10 w-10 items-center justify-center">
-                <span className="absolute inset-0 rounded-full bg-gradient-to-br from-retina-cyan to-retina-purple opacity-80 blur-[2px]" />
-                <span className="absolute inset-[3px] rounded-full bg-ink" />
-                <span className="relative h-2 w-2 rounded-full bg-retina-cyan shadow-[0_0_10px_rgba(56,225,255,0.9)]" />
-              </span>
-              <span className="font-display text-xl text-white">{clinic.name}</span>
+            <div className="flex items-center gap-2.5">
+              <svg viewBox="0 0 36 36" className="h-10 w-10 text-fg" fill="none" aria-hidden>
+                <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="18" cy="18" r="8.5" stroke="currentColor" strokeWidth="1.4" opacity="0.5" />
+                <circle cx="18" cy="18" r="3" className="text-accent" fill="currentColor" />
+              </svg>
+              <span className="font-display text-xl font-medium text-fg">{clinic.name}</span>
             </div>
-            <p className="mt-6 font-display text-lg text-white">{doctor.name}</p>
-            <p className="mt-1.5 max-w-xs text-sm text-white/65">
+            <p className="mt-6 font-display text-lg text-fg">{doctor.name}</p>
+            <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-fg-soft">
               {doctor.role} · Advanced retina care in {clinic.city} — protecting and
               restoring vision with precision and compassion.
             </p>
-            <p className="mt-6 text-sm text-white/55">{clinic.addressLine}</p>
-            <p className="text-sm text-white/55">{clinic.hours}</p>
+            <p className="mt-6 text-sm text-fg-soft">{clinic.addressLine}</p>
+            <p className="text-sm text-fg-soft">{clinic.hours}</p>
           </div>
 
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-white/55">Explore</h4>
+            <h4 className="atlas-label">Explore</h4>
             <ul className="mt-5 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="text-sm text-white/75 transition hover:text-retina-cyan">
+                  <a href={n.href} className="text-sm text-fg/75 transition hover:text-accent">
                     {n.label}
                   </a>
                 </li>
@@ -81,7 +82,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-white/55">Connect</h4>
+            <h4 className="atlas-label">Connect</h4>
 
             {/* Icon links */}
             <div className="mt-5 flex gap-3">
@@ -93,7 +94,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   data-cursor="hover"
-                  className="flex h-11 w-11 items-center justify-center rounded-full glass text-white/85 transition duration-300 ease-out-strong hover:-translate-y-0.5 hover:text-retina-cyan"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg/85 transition duration-300 ease-out-strong hover:-translate-y-0.5 hover:border-accent hover:text-accent"
                 >
                   {s.icon}
                 </a>
@@ -102,7 +103,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-xs text-white/55 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-xs text-fg-soft sm:flex-row">
           <p>© {new Date().getFullYear()} {clinic.name}. All rights reserved.</p>
           <p>Medical information is educational and not a substitute for professional advice.</p>
         </div>

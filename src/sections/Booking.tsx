@@ -65,21 +65,21 @@ export default function Booking() {
 
   return (
     <section id="book" className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(122,92,255,0.16),transparent_55%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-30 [mask-image:radial-gradient(90%_70%_at_50%_10%,black,transparent_80%)]" />
       <div className="container-p relative">
         <SectionHeading
           title={
             <>
               A concierge path to
               <br />
-              <span className="text-gradient italic">clearer vision.</span>
+              <span className="font-display italic text-accent">clearer vision.</span>
             </>
           }
           subtitle="Reserve your appointment in a few graceful steps. No forms to dread — just care, made simple."
         />
 
         <div className="mx-auto mt-14 max-w-2xl">
-          <div className="relative overflow-hidden rounded-[2rem] glass-strong p-6 md:p-10">
+          <div className="plate-raised relative overflow-hidden p-6 md:p-10">
             <AnimatePresence mode="wait">
               {done ? (
                 <Success key="success" data={data} service={selectedService?.title} />
@@ -91,18 +91,18 @@ export default function Booking() {
                       <div key={s} className="flex flex-1 items-center gap-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`flex h-7 w-7 items-center justify-center rounded-full text-xs transition ${
-                              i <= step ? 'bg-retina-cyan text-medical-navy' : 'bg-fg/10 text-fg/60'
+                            className={`flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs transition ${
+                              i <= step ? 'bg-accent text-white' : 'bg-alt text-fg-soft'
                             }`}
                           >
                             {i < step ? '✓' : i + 1}
                           </span>
-                          <span className={`hidden text-xs sm:block ${i <= step ? 'text-fg' : 'text-fg/60'}`}>
+                          <span className={`hidden text-xs sm:block ${i <= step ? 'text-fg' : 'text-fg-soft'}`}>
                             {s}
                           </span>
                         </div>
                         {i < steps.length - 1 && (
-                          <span className={`h-px flex-1 ${i < step ? 'bg-retina-cyan/60' : 'bg-fg/10'}`} />
+                          <span className={`h-px flex-1 ${i < step ? 'bg-accent/60' : 'bg-line'}`} />
                         )}
                       </div>
                     ))}
@@ -125,7 +125,7 @@ export default function Booking() {
                               data-cursor="hover"
                               className={`rounded-2xl border p-4 text-left transition ${
                                 data.service === s.id
-                                  ? 'border-retina-cyan bg-retina-cyan/10'
+                                  ? 'border-accent bg-accent/10'
                                   : 'border-fg/10 hover:border-fg/25'
                               }`}
                             >
@@ -147,7 +147,7 @@ export default function Booking() {
                                 data-cursor="hover"
                                 className={`flex w-16 flex-col items-center rounded-2xl border py-3 transition ${
                                   data.date === d.key
-                                    ? 'border-retina-cyan bg-retina-cyan/10'
+                                    ? 'border-accent bg-accent/10'
                                     : 'border-fg/10 hover:border-fg/25'
                                 }`}
                               >
@@ -166,7 +166,7 @@ export default function Booking() {
                                 data-cursor="hover"
                                 className={`rounded-xl border px-4 py-2.5 text-sm transition ${
                                   data.time === t
-                                    ? 'border-retina-cyan bg-retina-cyan/10 text-fg'
+                                    ? 'border-accent bg-accent/10 text-fg'
                                     : 'border-fg/10 text-fg/70 hover:border-fg/25'
                                 }`}
                               >
@@ -267,7 +267,7 @@ export default function Booking() {
 
 function Summary({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl bg-fg/[0.03] px-5 py-3.5">
+    <div className="flex items-start justify-between gap-4 rounded-xl border border-line bg-page px-5 py-3.5">
       <span className="text-sm text-fg/65">{label}</span>
       <span className="text-right text-sm text-fg">{value}</span>
     </div>
@@ -292,16 +292,16 @@ function Success({
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.1 }}
         className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full"
-        style={{ background: 'radial-gradient(circle,rgba(37,224,164,0.3),transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle,rgba(14,77,146,0.18),transparent 70%)' }}
       >
-        <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-retina-emerald/20">
-          <span className="absolute inset-0 animate-pulse-ring rounded-full border border-retina-emerald" />
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#25E0A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent/15">
+          <span className="absolute inset-0 animate-pulse-ring rounded-full border border-accent" />
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0e4d92" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12l5 5L20 6" />
           </svg>
         </span>
       </motion.div>
-      <h3 className="font-display text-3xl font-light text-fg">Request received</h3>
+      <h3 className="font-display text-3xl font-medium text-fg">Request received</h3>
       <p className="mx-auto mt-3 max-w-sm text-fg/60">
         Thank you{data.name ? `, ${data.name.split(' ')[0]}` : ''}. We&apos;ve noted your
         interest in {service ?? 'a consultation'}

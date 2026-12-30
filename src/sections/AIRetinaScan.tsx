@@ -52,44 +52,35 @@ export default function AIRetinaScan() {
 
   return (
     <section className="relative overflow-hidden bg-page py-16 sm:py-20 md:py-28 lg:py-36">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,225,255,0.08),transparent_60%)]" />
       <div className="container-p relative">
         <SectionHeading
           title={
             <>
               A retina scan from
               <br />
-              <span className="text-gradient italic">the future of care.</span>
+              <span className="font-display italic text-accent">the future of care.</span>
             </>
           }
           subtitle="Watch how advanced imaging and AI-assisted analysis turn light into a precise, reassuring diagnosis."
         />
 
         <div className="mx-auto mt-16 grid max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* Scanner */}
+          {/* Scanner — dark OCT screen in a paper bezel */}
           <div className="relative mx-auto aspect-square w-full max-w-md">
-            {/* frame */}
-            <div className="absolute inset-0 rounded-[2rem] glass-strong" />
-            <span className="pointer-events-none absolute left-4 top-4 h-6 w-6 border-l-2 border-t-2 border-retina-cyan/60" />
-            <span className="pointer-events-none absolute right-4 top-4 h-6 w-6 border-r-2 border-t-2 border-retina-cyan/60" />
-            <span className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-retina-cyan/60" />
-            <span className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-retina-cyan/60" />
+            <div className="plate-raised absolute inset-0" />
+            <span className="pointer-events-none absolute left-4 top-4 z-10 h-6 w-6 border-l-2 border-t-2 border-accent/60" />
+            <span className="pointer-events-none absolute right-4 top-4 z-10 h-6 w-6 border-r-2 border-t-2 border-accent/60" />
+            <span className="pointer-events-none absolute bottom-4 left-4 z-10 h-6 w-6 border-b-2 border-l-2 border-accent/60" />
+            <span className="pointer-events-none absolute bottom-4 right-4 z-10 h-6 w-6 border-b-2 border-r-2 border-accent/60" />
 
-            <div className="absolute inset-6 overflow-hidden rounded-3xl bg-[radial-gradient(circle,#3a1616,#1a0a0a)]">
+            <div className="absolute inset-6 overflow-hidden rounded-xl bg-[radial-gradient(circle,#14202a,#0a1014)]">
               {/* fundus base */}
               <svg viewBox="0 0 200 200" className="h-full w-full">
-                <circle cx="100" cy="100" r="96" fill="url(#scanfund)" />
-                <defs>
-                  <radialGradient id="scanfund" cx="50%" cy="50%">
-                    <stop offset="0%" stopColor="#e8a86a" stopOpacity="0.6" />
-                    <stop offset="60%" stopColor="#9c4a34" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#3a1616" stopOpacity="0.2" />
-                  </radialGradient>
-                </defs>
-                <circle cx="100" cy="100" r="11" fill="#ffe6b8" opacity="0.6" />
+                <circle cx="100" cy="100" r="96" fill="none" stroke="#5c7487" strokeWidth="1" strokeOpacity="0.3" />
+                <circle cx="100" cy="100" r="11" fill="none" stroke="#8ec6f2" strokeWidth="1" strokeOpacity="0.5" />
 
                 {/* vessel mapping */}
-                <g stroke="#7fe9ff" strokeWidth="1.4" fill="none" opacity="0.9">
+                <g stroke="#7cc6f5" strokeWidth="1.5" fill="none" opacity="0.95">
                   {['M100,100 C78,72 55,58 28,50', 'M100,100 C126,74 156,62 178,54', 'M100,100 C84,132 66,158 44,176', 'M100,100 C122,140 144,162 168,174', 'M100,100 C72,104 44,108 20,112'].map((d, i) => (
                     <motion.path
                       key={i}
@@ -109,7 +100,7 @@ export default function AIRetinaScan() {
                       cx={m.x * 2}
                       cy={m.y * 2}
                       r="14"
-                      fill="#25E0A4"
+                      fill="#7cc6f5"
                       initial={{ opacity: 0, scale: 0.6 }}
                       animate={{ opacity: 0.22, scale: 1 }}
                       transition={{ delay: i * 0.18 }}
@@ -125,15 +116,14 @@ export default function AIRetinaScan() {
                     animate={{ top: '110%' }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 1.6, ease: 'linear', repeat: Infinity }}
-                    className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-retina-cyan/40 to-transparent"
-                    style={{ boxShadow: '0 0 30px rgba(56,225,255,0.6)' }}
+                    className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-[#7cc6f5]/35 to-transparent"
                   />
                 )}
               </AnimatePresence>
 
               {/* OCT slice lines while scanning */}
               {scanning && (
-                <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: 'repeating-linear-gradient(0deg,rgba(56,225,255,0.5) 0 1px,transparent 1px 6px)' }} />
+                <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: 'repeating-linear-gradient(0deg,rgba(124,198,245,0.5) 0 1px,transparent 1px 6px)' }} />
               )}
 
               {/* AI markers */}
@@ -147,8 +137,8 @@ export default function AIRetinaScan() {
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${m.x}%`, top: `${m.y}%` }}
                   >
-                    <span className="block h-3 w-3 rounded-full border border-retina-emerald bg-retina-emerald/30" />
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-alt/80 px-2 py-0.5 text-[0.55rem] text-accent-emerald">
+                    <span className="block h-3 w-3 rounded-full border border-[#7cc6f5] bg-[#7cc6f5]/30" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-black/50 px-2 py-0.5 font-mono text-[0.55rem] text-[#9fd3f7] backdrop-blur">
                       {m.label}
                     </span>
                   </motion.div>
@@ -156,11 +146,11 @@ export default function AIRetinaScan() {
             </div>
 
             {/* status bar */}
-            <div className="absolute inset-x-6 bottom-8 flex items-center gap-3 rounded-full bg-alt/70 px-4 py-2 backdrop-blur">
-              <span className={`h-2 w-2 rounded-full ${phase === 'idle' ? 'bg-fg/40' : done ? 'bg-retina-emerald' : 'animate-pulse bg-retina-cyan'}`} />
-              <span className="text-xs text-fg/70">{phaseCopy[phase]}</span>
+            <div className="absolute inset-x-6 bottom-8 flex items-center gap-3 rounded-lg bg-black/40 px-4 py-2 backdrop-blur">
+              <span className={`h-2 w-2 rounded-full ${phase === 'idle' ? 'bg-white/40' : done ? 'bg-[#7cc6f5]' : 'animate-pulse bg-[#7cc6f5]'}`} />
+              <span className="font-mono text-xs text-white/80">{phaseCopy[phase]}</span>
               {phase !== 'idle' && !done && (
-                <span className="ml-auto font-mono text-[0.65rem] text-accent/70">AI · v4</span>
+                <span className="ml-auto font-mono text-[0.65rem] text-[#9fd3f7]">AI · v4</span>
               )}
             </div>
           </div>
@@ -179,10 +169,10 @@ export default function AIRetinaScan() {
                   initial={false}
                   animate={{ opacity: done ? 1 : 0.5 }}
                   transition={{ delay: done ? i * 0.1 : 0 }}
-                  className="flex items-center justify-between rounded-2xl glass px-5 py-3.5"
+                  className="plate flex items-center justify-between px-5 py-3.5"
                 >
-                  <span className="text-sm text-fg/70">{row.k}</span>
-                  <span className={`font-mono text-sm ${done ? 'text-accent-emerald' : 'text-fg/30'}`}>{row.v}</span>
+                  <span className="text-sm text-fg-soft">{row.k}</span>
+                  <span className={`font-mono text-sm ${done ? 'text-accent' : 'text-fg/30'}`}>{row.v}</span>
                 </motion.div>
               ))}
             </div>

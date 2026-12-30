@@ -38,12 +38,11 @@ export default function Navbar() {
     scrollTo(href);
   };
 
-  // At the top the bar floats over the always-dark hero → force light text.
-  const onHero = !scrolled;
-  const textMuted = onHero ? 'text-white/70 hover:text-white' : 'text-fg/70 hover:text-fg';
-  const brandText = onHero ? 'text-white' : 'text-fg';
-  const barLine = onHero ? 'bg-white' : 'bg-fg';
-  const iconBorder = onHero ? 'border-white/20 text-white' : 'border-fg/20 text-fg';
+  // Atlas: ink text throughout; the bar condenses into a paper plate on scroll.
+  const textMuted = 'text-fg/65 hover:text-fg';
+  const brandText = 'text-fg';
+  const barLine = 'bg-fg';
+  const iconBorder = 'border-fg/20 text-fg';
 
   return (
     <motion.header
@@ -58,13 +57,15 @@ export default function Navbar() {
             scrolled ? 'glass-strong mx-auto max-w-[1180px] px-6 py-2.5' : ''
           }`}
         >
-          <button onClick={() => go('#top')} className="flex items-center gap-3" aria-label="Home">
-            <span className="relative flex h-9 w-9 items-center justify-center">
-              <span className="absolute inset-0 rounded-full bg-gradient-to-br from-retina-cyan to-retina-purple opacity-80 blur-[2px]" />
-              <span className="absolute inset-[3px] rounded-full bg-medical-deepnavy" />
-              <span className="relative h-2 w-2 rounded-full bg-retina-cyan shadow-[0_0_10px_rgba(56,225,255,0.9)]" />
+          <button onClick={() => go('#top')} className="flex items-center gap-2.5" aria-label="Home">
+            <span className="relative flex h-9 w-9 items-center justify-center" aria-hidden>
+              <svg viewBox="0 0 36 36" className="h-full w-full text-fg" fill="none">
+                <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="18" cy="18" r="8.5" stroke="currentColor" strokeWidth="1.4" opacity="0.5" />
+                <circle cx="18" cy="18" r="3" className="text-accent" fill="currentColor" />
+              </svg>
             </span>
-            <span className={`font-display text-[1.05rem] font-medium tracking-tight transition-colors ${brandText}`}>
+            <span className={`font-display text-[1.08rem] font-medium tracking-tight transition-colors ${brandText}`}>
               {clinic.name}
             </span>
           </button>
@@ -82,9 +83,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle
-              className={onHero ? 'border-white/20 !bg-white/[0.06] text-white' : ''}
-            />
+            <ThemeToggle />
             <span className="hidden sm:inline-flex">
               <BrandButton onClick={() => go('#book')}>Book Appointment</BrandButton>
             </span>

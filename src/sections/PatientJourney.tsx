@@ -40,14 +40,14 @@ export default function PatientJourney() {
 
   return (
     <section className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgba(14,77,146,0.16),transparent_55%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-30 [mask-image:radial-gradient(90%_70%_at_50%_20%,black,transparent_80%)]" />
       <div className="container-p relative">
         <SectionHeading
           title={
             <>
               From first visit to
               <br />
-              <span className="text-gradient italic">restored vision.</span>
+              <span className="font-display italic text-accent">restored vision.</span>
             </>
           }
           subtitle="A calm, considered path — five thoughtful steps designed entirely around you."
@@ -57,14 +57,14 @@ export default function PatientJourney() {
         <div ref={ref} className="mt-20 hidden lg:block">
           <div className="relative">
             {/* base rail */}
-            <div className="absolute inset-x-0 top-8 h-px bg-fg/12" />
+            <div className="absolute inset-x-0 top-8 h-px bg-line-strong" />
             {/* animated progress rail */}
             <motion.div
               initial={{ scaleX: 0 }}
               animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
               style={{ transformOrigin: 'left' }}
-              className="absolute inset-x-0 top-8 h-px bg-gradient-to-r from-retina-cyan via-retina-cyan to-retina-emerald"
+              className="absolute inset-x-0 top-8 h-px bg-accent"
             />
 
             <div className="grid grid-cols-5 gap-6">
@@ -85,18 +85,15 @@ export default function PatientJourney() {
                         <motion.span
                           animate={{ scale: on ? 1.08 : 1 }}
                           transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                          className={`relative flex h-16 w-16 items-center justify-center rounded-2xl transition-colors duration-500 ${
-                            on ? 'glass-strong text-accent' : 'glass text-fg/70'
+                          className={`relative flex h-16 w-16 items-center justify-center rounded-xl border transition-colors duration-500 ${
+                            on ? 'border-accent bg-bright text-accent shadow-atlas-sm' : 'border-line bg-bright text-fg-soft'
                           }`}
                         >
-                          {on && (
-                            <span className="pointer-events-none absolute inset-0 rounded-2xl shadow-[0_0_36px_-4px_rgba(56,225,255,0.6)]" />
-                          )}
                           <Icon i={i} />
                         </motion.span>
                         <span
-                          className={`absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-[0.7rem] font-semibold transition-colors duration-500 ${
-                            on ? 'bg-retina-cyan text-medical-navy' : 'bg-fg/15 text-fg/60'
+                          className={`absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[0.7rem] font-semibold transition-colors duration-500 ${
+                            on ? 'bg-accent text-white' : 'bg-alt text-fg-soft'
                           }`}
                         >
                           {i + 1}
@@ -114,18 +111,16 @@ export default function PatientJourney() {
 
         {/* ── Mobile vertical timeline ── */}
         <div className="mt-14 lg:hidden">
-          <div className="relative border-l border-fg/12 pl-8">
+          <div className="relative border-l border-line-strong pl-8">
             {journeySteps.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.08}>
                 <div className="relative pb-9 last:pb-0">
-                  <span className="absolute -left-[45px] flex h-8 w-8 items-center justify-center rounded-xl glass-strong text-accent">
+                  <span className="absolute -left-[45px] flex h-8 w-8 items-center justify-center rounded-lg border border-accent bg-bright text-accent">
                     <Icon i={i} className="h-4 w-4" />
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-[0.2em] text-accent/80">
-                    Step {i + 1}
-                  </span>
-                  <h3 className="mt-1 font-display text-2xl font-light text-fg">{s.title}</h3>
-                  <p className="mt-1.5 text-sm text-fg/70">{s.text}</p>
+                  <span className="atlas-label atlas-label-accent">Step {i + 1}</span>
+                  <h3 className="mt-1.5 font-display text-2xl font-medium text-fg">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-fg-soft">{s.text}</p>
                 </div>
               </Reveal>
             ))}

@@ -19,13 +19,13 @@ export function SectionHeading({
       className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'} ${className}`}
     >
       <Reveal delay={0.05}>
-        <h2 className="font-display text-4xl font-light leading-[1.05] tracking-tightest text-fg md:text-5xl lg:text-[3.4rem]">
+        <h2 className="font-display text-[2.1rem] font-normal leading-[1.05] tracking-tight text-fg md:text-5xl lg:text-[3.3rem]">
           {title}
         </h2>
       </Reveal>
       {subtitle && (
         <Reveal delay={0.12}>
-          <p className={`mt-5 text-base text-fg/70 md:text-lg ${align === 'center' ? 'mx-auto max-w-xl' : ''}`}>
+          <p className={`mt-5 text-base leading-relaxed text-fg-soft md:text-lg ${align === 'center' ? 'mx-auto max-w-xl' : ''}`}>
             {subtitle}
           </p>
         </Reveal>
@@ -50,7 +50,7 @@ export function GlassCard({
     >
       {glow && (
         <div className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-          <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-retina-cyan/10 via-transparent to-retina-purple/10" />
+          <div className="absolute inset-0 rounded-3xl bg-accent/[0.06]" />
         </div>
       )}
       {children}

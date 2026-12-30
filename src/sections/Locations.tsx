@@ -14,7 +14,7 @@ export default function Locations() {
             <>
               Find us in
               <br />
-              <span className="text-gradient italic">the heart of Ahmedabad.</span>
+              <span className="font-display italic text-accent">the heart of Ahmedabad.</span>
             </>
           }
           align="left"
@@ -23,9 +23,9 @@ export default function Locations() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           {/* Info card */}
           <Reveal>
-            <div className="flex h-full flex-col justify-between rounded-3xl glass-strong p-6 sm:p-8">
+            <div className="plate-raised flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
-                <h3 className="font-display text-2xl text-fg">{clinic.name}</h3>
+                <h3 className="font-display text-2xl font-medium text-fg">{clinic.name}</h3>
                 <div className="mt-6 space-y-5 text-sm">
                   <Row icon="pin" label="Address" value={clinic.addressLine} />
                   <Row icon="clock" label="Hours" value={clinic.hours} />
@@ -46,7 +46,7 @@ export default function Locations() {
 
           {/* Map */}
           <Reveal delay={0.1}>
-            <div className="relative h-[360px] min-h-[300px] overflow-hidden rounded-3xl glass sm:h-[440px] lg:h-full">
+            <div className="relative h-[360px] min-h-[300px] overflow-hidden rounded-[14px] border border-line sm:h-[440px] lg:h-full">
               {/* Google's own marker shows the clinic — no decorative overlay pin
                   (it previously sat at the map centre, over the wrong building). */}
               <iframe
@@ -75,14 +75,14 @@ const paths: Record<string, string> = {
 function Row({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-retina-cyan/10">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38E1FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 text-accent">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d={paths[icon]} />
         </svg>
       </span>
       <div>
-        <div className="text-xs uppercase tracking-wider text-fg/60">{label}</div>
-        <div className="mt-0.5 text-fg/80">{value}</div>
+        <div className="atlas-label">{label}</div>
+        <div className="mt-0.5 text-fg/85">{value}</div>
       </div>
     </div>
   );
