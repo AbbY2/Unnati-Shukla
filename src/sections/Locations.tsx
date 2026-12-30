@@ -3,6 +3,7 @@
 import { clinic, socials } from '@/lib/content';
 import { SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
+import BrandButton from '@/components/ui/BrandButton';
 
 export default function Locations() {
   return (
@@ -33,12 +34,12 @@ export default function Locations() {
                 </div>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={socials.maps} target="_blank" rel="noopener noreferrer" className="btn-primary pt-3.5" data-cursor="hover">
+                <BrandButton href={socials.maps} target="_blank">
                   Get Directions
-                </a>
-                <a href="#book" className="btn-ghost pt-3.5" data-cursor="hover">
+                </BrandButton>
+                <BrandButton variant="secondary" href="#book">
                   Book Appointment
-                </a>
+                </BrandButton>
               </div>
             </div>
           </Reveal>

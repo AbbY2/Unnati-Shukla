@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/Section';
+import BrandButton from '@/components/ui/BrandButton';
 
 // framer-motion 11's SVG `pathLength` type omits `number` under React 19 + TS 5.7
 // (upstream typing quirk); the runtime accepts numbers as it always has.
@@ -186,14 +187,15 @@ export default function AIRetinaScan() {
               ))}
             </div>
 
-            <button
-              onClick={run}
-              disabled={phase !== 'idle' && !done}
-              data-cursor="hover"
-              className="btn-primary mt-6 w-full justify-center pt-3.5 disabled:opacity-60"
-            >
-              {phase === 'idle' ? 'Run AI Retina Scan' : done ? 'Scan Again' : 'Scanning…'}
-            </button>
+            <div className="mt-6">
+              <BrandButton
+                onClick={run}
+                isLoading={phase !== 'idle' && !done}
+                width="100%"
+              >
+                {phase === 'idle' ? 'Run AI Retina Scan' : done ? 'Scan Again' : 'Scanning…'}
+              </BrandButton>
+            </div>
             <p className="mt-3 text-center text-xs text-fg/60">
               Illustrative demo · not a medical diagnosis
             </p>

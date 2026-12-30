@@ -7,6 +7,7 @@ import { SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import TiltCard from '@/components/ui/TiltCard';
 import RetinaGlyph from '@/components/ui/RetinaGlyph';
+import BrandButton from '@/components/ui/BrandButton';
 
 export default function Conditions() {
   const [active, setActive] = useState<Condition | null>(null);
@@ -136,13 +137,11 @@ export default function Conditions() {
                     ))}
                   </ul>
                 </div>
-                <a
-                  href="#book"
-                  onClick={() => setActive(null)}
-                  className="btn-primary mt-auto self-start pt-3.5"
-                >
-                  Book a consultation
-                </a>
+                <span className="mt-auto self-start">
+                  <BrandButton href="#book" onClick={() => setActive(null)}>
+                    Book a consultation
+                  </BrandButton>
+                </span>
               </div>
             </motion.div>
           </motion.div>

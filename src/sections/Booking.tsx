@@ -2,7 +2,10 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { TextArea } from '@astryxdesign/core/TextArea';
 import { SectionHeading } from '@/components/ui/Section';
+import BrandButton from '@/components/ui/BrandButton';
 import { clinic } from '@/lib/content';
 
 const services = [
@@ -176,32 +179,32 @@ export default function Booking() {
 
                       {step === 2 && (
                         <div className="space-y-4">
-                          <Field label="Full name">
-                            <input
-                              value={data.name}
-                              onChange={(e) => set('name', e.target.value)}
-                              placeholder="Your name"
-                              className="input"
-                            />
-                          </Field>
-                          <Field label="Phone number">
-                            <input
-                              value={data.phone}
-                              onChange={(e) => set('phone', e.target.value)}
-                              placeholder="+91 …"
-                              inputMode="tel"
-                              className="input"
-                            />
-                          </Field>
-                          <Field label="Anything we should know? (optional)">
-                            <textarea
-                              value={data.notes}
-                              onChange={(e) => set('notes', e.target.value)}
-                              rows={3}
-                              placeholder="Symptoms, referrals, questions…"
-                              className="input resize-none"
-                            />
-                          </Field>
+                          <TextInput
+                            label="Full name"
+                            value={data.name}
+                            onChange={(v) => set('name', v)}
+                            placeholder="Your name"
+                            isRequired
+                            width="100%"
+                          />
+                          <TextInput
+                            label="Phone number"
+                            type="tel"
+                            value={data.phone}
+                            onChange={(v) => set('phone', v)}
+                            placeholder="+91 …"
+                            isRequired
+                            width="100%"
+                          />
+                          <TextArea
+                            label="Anything we should know?"
+                            value={data.notes}
+                            onChange={(v) => set('notes', v)}
+                            rows={3}
+                            placeholder="Symptoms, referrals, questions…"
+                            isOptional
+                            width="100%"
+                          />
                         </div>
                       )}
 
@@ -233,25 +236,23 @@ export default function Booking() {
 
                   {/* nav */}
                   <div className="mt-8 flex items-center justify-between">
-                    <button
-                      onClick={() => setStep((s) => Math.max(0, s - 1))}
-                      className={`text-sm text-fg/65 transition hover:text-fg ${step === 0 ? 'pointer-events-none opacity-0' : ''}`}
-                    >
-                      ← Back
-                    </button>
+                    <span className={step === 0 ? 'pointer-events-none opacity-0' : ''}>
+                      <BrandButton
+                        variant="ghost"
+                        onClick={() => setStep((s) => Math.max(0, s - 1))}
+                      >
+                        ← Back
+                      </BrandButton>
+                    </span>
                     {step < 3 ? (
-                      <button
+                      <BrandButton
                         onClick={() => canNext && setStep((s) => s + 1)}
-                        disabled={!canNext}
-                        data-cursor="hover"
-                        className="btn-primary pt-3.5 disabled:opacity-40"
+                        isDisabled={!canNext}
                       >
                         Continue
-                      </button>
+                      </BrandButton>
                     ) : (
-                      <button onClick={submit} data-cursor="hover" className="btn-primary pt-3.5">
-                        Confirm Appointment
-                      </button>
+                      <BrandButton onClick={submit}>Confirm Appointment</BrandButton>
                     )}
                   </div>
                 </motion.div>
@@ -260,36 +261,7 @@ export default function Booking() {
           </div>
         </div>
       </div>
-
-      <style jsx global>{`
-        .input {
-          width: 100%;
-          border-radius: 1rem;
-          border: 1px solid rgb(var(--fg) / 0.14);
-          background: rgb(var(--fg) / 0.03);
-          padding: 0.85rem 1rem;
-          color: rgb(var(--fg));
-          font-size: 0.95rem;
-          transition: border-color 0.3s;
-        }
-        .input:focus {
-          outline: none;
-          border-color: rgba(56, 225, 255, 0.6);
-        }
-        .input::placeholder {
-          color: rgb(var(--fg) / 0.35);
-        }
-      `}</style>
     </section>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-xs uppercase tracking-wider text-fg/60">{label}</span>
-      {children}
-    </label>
   );
 }
 

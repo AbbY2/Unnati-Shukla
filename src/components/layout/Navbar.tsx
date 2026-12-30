@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clinic } from '@/lib/content';
+import BrandButton from '@/components/ui/BrandButton';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 
 const links = [
@@ -84,12 +85,9 @@ export default function Navbar() {
             <ThemeToggle
               className={onHero ? 'border-white/20 !bg-white/[0.06] text-white' : ''}
             />
-            <button
-              onClick={() => go('#book')}
-              className="hidden rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-page transition-transform hover:scale-[1.03] sm:inline-flex"
-            >
-              Book Appointment
-            </button>
+            <span className="hidden sm:inline-flex">
+              <BrandButton onClick={() => go('#book')}>Book Appointment</BrandButton>
+            </span>
             <button
               onClick={() => setOpen((o) => !o)}
               className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${iconBorder}`}
@@ -122,12 +120,11 @@ export default function Navbar() {
                   {l.label}
                 </button>
               ))}
-              <button
-                onClick={() => go('#book')}
-                className="mt-2 block w-full rounded-2xl bg-fg px-4 py-3 text-center font-medium text-page"
-              >
-                Book Appointment
-              </button>
+              <div className="mt-2">
+                <BrandButton onClick={() => go('#book')} width="100%">
+                  Book Appointment
+                </BrandButton>
+              </div>
             </div>
           </motion.div>
         )}
