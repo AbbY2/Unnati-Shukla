@@ -3,6 +3,7 @@
 import { useRef, useState, useCallback } from 'react';
 import { visionModes } from '@/lib/content';
 import { SectionHeading } from '@/components/ui/Section';
+import BrandButton from '@/components/ui/BrandButton';
 
 // A photoreal-ish "scene" rendered in pure CSS so it works offline.
 function Scene() {
@@ -104,18 +105,14 @@ export default function VisionSimulator() {
             {visionModes
               .filter((m) => m.id !== 'normal')
               .map((m) => (
-                <button
+                <BrandButton
                   key={m.id}
+                  size="sm"
+                  variant={mode === m.id ? 'primary' : 'secondary'}
                   onClick={() => setMode(m.id)}
-                  data-cursor="hover"
-                  className={`rounded-full px-5 py-2.5 text-sm transition ${
-                    mode === m.id
-                      ? 'bg-fg text-page'
-                      : 'glass text-fg/70 hover:text-fg'
-                  }`}
                 >
                   {m.label}
-                </button>
+                </BrandButton>
               ))}
           </div>
 
