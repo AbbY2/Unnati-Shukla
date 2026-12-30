@@ -1,56 +1,72 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { stats } from '@/lib/content';
 
-function Counter({ value, suffix }: { value: number; suffix: string }) {
+/**
+ * Odometer. The true figure is what renders by default (server, no JS, reduced
+ * motion); the wheels are wound back to zero only if they can roll into view.
+ */
+function Odometer({ value, suffix, delay }: { value: number; suffix: string; delay: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-20%' });
-  const [n, setN] = useState(0);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const reduced = useReducedMotion();
+  const [wound, setWound] = useState(false);
+  const text = value.toLocaleString('en-IN');
 
   useEffect(() => {
-    if (!inView) return;
-    let raf = 0;
-    const start = performance.now();
-    const dur = 1800;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setN(Math.round(value * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
+    if (reduced || !ref.current) return;
+    if (ref.current.getBoundingClientRect().top > window.innerHeight) setWound(true);
+  }, [reduced]);
 
-  const display = n >= 1000 ? n.toLocaleString('en-IN') : n;
+  const rolled = !wound || inView;
+
   return (
-    <span ref={ref} className="tabular-nums">
-      {display}
-      {suffix}
+    <span ref={ref} className="inline-flex items-baseline">
+      <span className="sr-only">{text + suffix}</span>
+      <span aria-hidden className="inline-flex leading-[1.15] [font-variant-numeric:lining-nums_tabular-nums]">
+        {text.split('').map((ch, i) =>
+          /\d/.test(ch) ? (
+            <span key={i} className="inline-block h-[1.15em] overflow-hidden">
+              <span
+                className="flex flex-col"
+                style={{
+                  transform: `translateY(${rolled ? -Number(ch) * 10 : 0}%)`,
+                  transition: wound && inView ? `transform ${1.3 + i * 0.16}s cubic-bezier(0.16,1,0.3,1) ${delay}s` : 'none',
+                }}
+              >
+                {Array.from({ length: 10 }, (_, d) => (
+                  <span key={d} className="block h-[1.15em]">{d}</span>
+                ))}
+              </span>
+            </span>
+          ) : (
+            <span key={i}>{ch}</span>
+          )
+        )}
+        <span className="text-accent">{suffix}</span>
+      </span>
     </span>
   );
 }
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-alt py-16 md:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(56,225,255,0.14),transparent_55%)]" />
-      <div className="container-p relative">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="font-display text-4xl font-light text-gradient-cyan md:text-6xl">
-                <Counter value={s.value} suffix={s.suffix} />
-              </div>
-              <div className="mx-auto mt-3 max-w-[9rem] text-xs uppercase tracking-wider text-fg/65 md:text-sm">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section aria-label="The clinic in numbers" className="relative bg-alt py-14 md:py-20">
+      <dl className="container-p grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`flex flex-col-reverse justify-end px-4 sm:px-8 ${i % 2 ? 'border-l border-line-strong' : ''} ${i === 2 ? 'lg:border-l lg:border-line-strong' : ''} ${i === 0 ? 'lg:pl-0' : ''}`}
+          >
+            <dt className="mt-2 max-w-[11rem] text-base leading-snug text-fg-soft">{s.label}</dt>
+            <dd className="m-0 font-display text-[2.6rem] font-normal tracking-tight text-fg sm:text-6xl xl:text-7xl">
+              <Odometer value={s.value} suffix={s.suffix} delay={i * 0.1} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

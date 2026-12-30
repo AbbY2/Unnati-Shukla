@@ -3,27 +3,46 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clinic } from '@/lib/content';
+import BrandButton from '@/components/ui/BrandButton';
 import ThemeToggle from '@/components/ui/ThemeToggle';
+import { scrollToId } from '@/lib/scroll';
 
 const links = [
-  { label: 'Journey', href: '#journey' },
-  { label: 'Conditions', href: '#conditions' },
-  { label: 'Technology', href: '#technology' },
   { label: 'Specialist', href: '#specialist' },
-  { label: 'Experience', href: '#simulator' },
+  { label: 'Conditions', href: '#conditions' },
+  { label: 'Vision simulator', href: '#simulator' },
+  { label: 'Technology', href: '#technology' },
+  { label: 'Location', href: '#location' },
 ];
-
-function scrollTo(href: string) {
-  const el = document.querySelector(href);
-  if (!el) return;
-  const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
-  if (lenis) lenis.scrollTo(el, { offset: -40, duration: 1.4 });
-  else el.scrollIntoView({ behavior: 'smooth' });
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState('');
+
+  // Underline the section being read
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const href = `#${e.target.id}`;
+        if (e.isIntersecting) setCurrent(href);
+        else setCurrent((c) => (c === href ? '' : c));
+      }),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    links.forEach((l) => {
+      const el = document.querySelector(l.href);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -34,37 +53,35 @@ export default function Navbar() {
 
   const go = (href: string) => {
     setOpen(false);
-    scrollTo(href);
+    scrollToId(href);
   };
 
-  // At the top the bar floats over the always-dark hero → force light text.
-  const onHero = !scrolled;
-  const textMuted = onHero ? 'text-white/70 hover:text-white' : 'text-fg/70 hover:text-fg';
-  const brandText = onHero ? 'text-white' : 'text-fg';
-  const barLine = onHero ? 'bg-white' : 'bg-fg';
-  const iconBorder = onHero ? 'border-white/20 text-white' : 'border-fg/20 text-fg';
+  // Atlas: ink text throughout; the bar condenses into a paper plate on scroll.
+  const textMuted = 'text-fg-soft hover:text-fg';
+  const brandText = 'text-fg';
+  const barLine = 'bg-fg';
+  const iconBorder = 'border-fg/20 text-fg';
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    <header
       className="fixed inset-x-0 top-0 z-[100]"
     >
-      <div className={`transition-[padding] duration-300 ease-out-strong ${scrolled ? 'py-3' : 'py-5'}`}>
+      <div className={`transition-[padding] duration-300 ease-out-strong ${scrolled ? 'px-3 py-3' : 'py-5'}`}>
         <div
           className={`container-p flex items-center justify-between rounded-full transition-[max-width,padding,background-color,border-color,box-shadow] duration-300 ease-out-strong ${
-            scrolled ? 'glass-strong mx-auto max-w-[1180px] px-6 py-2.5' : ''
+            scrolled ? '!rounded-full border border-line-strong bg-bright mx-auto max-w-[1180px] !px-4 py-2 sm:!px-6' : ''
           }`}
         >
-          <button onClick={() => go('#top')} className="flex items-center gap-3" aria-label="Home">
-            <span className="relative flex h-9 w-9 items-center justify-center">
-              <span className="absolute inset-0 rounded-full bg-gradient-to-br from-retina-cyan to-retina-purple opacity-80 blur-[2px]" />
-              <span className="absolute inset-[3px] rounded-full bg-medical-deepnavy" />
-              <span className="relative h-2 w-2 rounded-full bg-retina-cyan shadow-[0_0_10px_rgba(56,225,255,0.9)]" />
+          <button onClick={() => go('#top')} className="flex items-center min-w-0 gap-2.5" aria-label="Home">
+            <span className="relative flex h-9 w-9 items-center justify-center" aria-hidden>
+              <svg viewBox="0 0 36 36" className="h-full w-full text-fg" fill="none">
+                <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="18" cy="18" r="8.5" stroke="currentColor" strokeWidth="1.4" opacity="0.5" />
+                <circle cx="18" cy="18" r="3" className="text-accent" fill="currentColor" />
+              </svg>
             </span>
-            <span className={`font-display text-[1.05rem] font-medium tracking-tight transition-colors ${brandText}`}>
-              {clinic.name}
+            <span className={`truncate font-display text-[1.08rem] max-[350px]:text-[0.94rem] font-medium tracking-tight transition-colors ${brandText}`}>
+              {clinic.shortName}<span className="max-[350px]:hidden"> Clinic</span>
             </span>
           </button>
 
@@ -73,27 +90,27 @@ export default function Navbar() {
               <button
                 key={l.href}
                 onClick={() => go(l.href)}
-                className={`rounded-full px-4 py-2 text-sm transition-colors ${textMuted}`}
+                className={`relative min-h-[44px] whitespace-nowrap px-3 text-[0.95rem] transition-colors ${current === l.href ? 'text-accent' : textMuted}`}
+                aria-current={current === l.href ? 'true' : undefined}
               >
                 {l.label}
+                {current === l.href && (
+                  <motion.span layoutId="nav-mark" transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-x-3 bottom-1.5 h-[2px] rounded-full bg-accent" />
+                )}
               </button>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle
-              className={onHero ? 'border-white/20 !bg-white/[0.06] text-white' : ''}
-            />
-            <button
-              onClick={() => go('#book')}
-              className="hidden rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-page transition-transform hover:scale-[1.03] sm:inline-flex"
-            >
-              Book Appointment
-            </button>
+            <ThemeToggle />
+            <span className="hidden sm:inline-flex">
+              <BrandButton onClick={() => go('#book')}>Book Appointment</BrandButton>
+            </span>
             <button
               onClick={() => setOpen((o) => !o)}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${iconBorder}`}
-              aria-label="Menu"
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors lg:hidden ${iconBorder}`}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
             >
               <span className="relative block h-3 w-4">
                 <span className={`absolute left-0 top-0 h-0.5 w-full transition-transform ${barLine} ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
@@ -107,31 +124,43 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="scrim"
+            aria-hidden
+            onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 -z-10 bg-page/90 lg:hidden"
+          />
+        )}
+        {open && (
+          <motion.div
+            key="menu"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             className="container-p lg:hidden"
           >
-            <div className="glass-strong mt-2 rounded-3xl p-4">
+            <div className="plate-raised mt-2 p-3">
               {links.map((l) => (
                 <button
                   key={l.href}
                   onClick={() => go(l.href)}
-                  className="block w-full rounded-2xl px-4 py-3 text-left text-fg/80 hover:bg-fg/5"
+                  className="block min-h-[52px] w-full rounded-xl px-4 text-left text-lg text-fg hover:bg-fg/5"
                 >
                   {l.label}
                 </button>
               ))}
-              <button
-                onClick={() => go('#book')}
-                className="mt-2 block w-full rounded-2xl bg-fg px-4 py-3 text-center font-medium text-page"
-              >
-                Book Appointment
-              </button>
+              <div className="mt-2">
+                <BrandButton onClick={() => go('#book')} width="100%">
+                  Book Appointment
+                </BrandButton>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

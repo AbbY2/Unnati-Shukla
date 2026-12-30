@@ -1,0 +1,8 @@
+/**
+ * CSS cascade layer order — MUST be parsed before any other stylesheet so it
+ * wins the ordering. Puts Astryx component styles (astryx-base) and token
+ * overrides (astryx-theme) AFTER Tailwind's preflight (base) so Astryx
+ * components render styled, but BEFORE Tailwind utilities so our utility
+ * classes still win. See @astryxdesign/core README ("Next.js + Tailwind").
+ */
+@layer reset, base, astryx-base, astryx-theme, components, utilities;

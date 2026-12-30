@@ -7,7 +7,7 @@ import JourneyIntoVision from '@/sections/JourneyIntoVision';
 import WhyRetina from '@/sections/WhyRetina';
 import Conditions from '@/sections/Conditions';
 import Technology from '@/sections/Technology';
-import AIRetinaScan from '@/sections/AIRetinaScan';
+import OctExplainer from '@/sections/OctExplainer';
 import Doctor from '@/sections/Doctor';
 import PatientJourney from '@/sections/PatientJourney';
 import VisionSimulator from '@/sections/VisionSimulator';
@@ -26,15 +26,15 @@ export default function Home() {
         <Hero />
         <JourneyIntoVision />
         <WhyRetina />
-        <Conditions />
-        <Technology />
-        <AIRetinaScan />
         <Doctor />
-        <PatientJourney />
+        <Stats />
+        <Conditions />
         <VisionSimulator />
         <VisionTimeline />
+        <Technology />
+        <OctExplainer />
+        <PatientJourney />
         <Testimonials />
-        <Stats />
         <Locations />
         <Booking />
         <FinalCTA />

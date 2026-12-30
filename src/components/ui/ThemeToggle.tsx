@@ -16,8 +16,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       type="button"
       aria-label={mounted ? `Switch to ${isDark ? 'light' : 'dark'} mode` : 'Toggle colour theme'}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      data-cursor="hover"
-      className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-fg/15 bg-fg/[0.04] text-fg transition-colors hover:bg-fg/[0.08] ${className}`}
+      className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-fg/15 bg-fg/[0.04] text-fg transition-colors hover:bg-fg/[0.08] ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {mounted && (
