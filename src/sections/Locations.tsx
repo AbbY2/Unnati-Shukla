@@ -4,40 +4,38 @@ import { clinic, socials } from '@/lib/content';
 import { SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import BrandButton from '@/components/ui/BrandButton';
+import { scrollToId } from '@/lib/scroll';
 
 export default function Locations() {
   return (
-    <section className="relative bg-page py-16 sm:py-20 md:py-28 lg:py-36">
+    <section id="location" className="relative bg-alt py-20 md:py-28 lg:py-36">
       <div className="container-p">
         <SectionHeading
           title={
             <>
-              Find us in
-              <br />
-              <span className="font-display italic text-accent">the heart of Ahmedabad.</span>
+              Find us in Ahmedabad.
             </>
           }
-          align="left"
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           {/* Info card */}
           <Reveal>
-            <div className="plate-raised flex h-full flex-col justify-between p-6 sm:p-8">
+            <div className="plate flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <h3 className="font-display text-2xl font-medium text-fg">{clinic.name}</h3>
-                <div className="mt-6 space-y-5 text-sm">
+                <div className="mt-6 space-y-5 text-lg">
                   <Row icon="pin" label="Address" value={clinic.addressLine} />
                   <Row icon="clock" label="Hours" value={clinic.hours} />
-                  <Row icon="phone" label="Phone" value={clinic.phone} />
-                  <Row icon="mail" label="Email" value={clinic.email} />
+                  <Row icon="phone" label="Phone" value={clinic.phone} href={clinic.phoneHref} />
+                  {clinic.email && <Row icon="mail" label="Email" value={clinic.email} href={`mailto:${clinic.email}`} />}
                 </div>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <BrandButton href={socials.maps} target="_blank">
                   Get Directions
                 </BrandButton>
-                <BrandButton variant="secondary" href="#book">
+                <BrandButton variant="secondary" onClick={() => scrollToId('#book')}>
                   Book Appointment
                 </BrandButton>
               </div>
@@ -52,7 +50,7 @@ export default function Locations() {
               <iframe
                 title="Unnati Retina Clinic location"
                 src={clinic.mapEmbed}
-                className="h-full w-full border-0 [filter:grayscale(0.2)_contrast(1.05)] dark:[filter:invert(0.92)_hue-rotate(180deg)]"
+                className="absolute inset-0 h-full w-full border-0 [filter:grayscale(0.2)_contrast(1.05)] dark:[filter:invert(0.92)_hue-rotate(180deg)]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -72,17 +70,21 @@ const paths: Record<string, string> = {
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
 };
 
-function Row({ icon, label, value }: { icon: string; label: string; value: string }) {
+function Row({ icon, label, value, href }: { icon: string; label: string; value: string; href?: string }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 text-accent">
+      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/25 text-accent">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d={paths[icon]} />
         </svg>
       </span>
       <div>
-        <div className="atlas-label">{label}</div>
-        <div className="mt-0.5 text-fg/85">{value}</div>
+        <div className="text-[0.95rem] text-fg-soft">{label}</div>
+        {href ? (
+          <a href={href} className="inline-flex min-h-[44px] items-center font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent">{value}</a>
+        ) : (
+          <div className="mt-0.5 text-fg">{value}</div>
+        )}
       </div>
     </div>
   );

@@ -1,131 +1,89 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { journeySteps } from '@/lib/content';
 import { SectionHeading } from '@/components/ui/Section';
-import { Reveal } from '@/components/ui/Reveal';
 
-const stepIcons = [
-  'M12 3a4 4 0 100 8 4 4 0 000-8zM4 21a8 8 0 0116 0', // consultation (person)
-  'M4 12a8 8 0 0116 0M12 12v.01M8 12h.01M16 12h.01', // imaging
-  'M12 3v18M5 8l7-5 7 5', // diagnosis
-  'M12 21s-7-4.35-7-10a4 4 0 018-1 4 4 0 018 1c0 5.65-7 10-7 10z', // treatment (care)
-  'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z', // recovery (eye)
-];
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-function Icon({ i, className = '' }: { i: number; className?: string }) {
+/** One eye, seen from the front, at each visit. */
+function VisitEye({ step, on }: { step: number; on: boolean }) {
+  const pupil = [15, 24, 24, 20, 14][step];
+  const t = { duration: 0.9, ease: EASE };
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d={stepIcons[i]} />
+    <svg viewBox="0 0 100 100" className="h-full w-full text-fg" fill="none" aria-hidden>
+      <circle cx="50" cy="50" r="46" className="fill-bright" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.6" />
+      <circle cx="50" cy="50" r="34" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.4" />
+      {Array.from({ length: 28 }).map((_, i) => (
+        <line key={i} x1="50" y1="17" x2="50" y2="24" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" transform={`rotate(${(i * 360) / 28} 50 50)`} />
+      ))}
+      <motion.circle cx="50" cy="50" r="14" className="fill-ink" initial={false} animate={{ scale: (on ? pupil : 14) / 14 }} transition={t} />
+      <g className="text-accent-live" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+        {step === 1 && (
+          <motion.path d="M6 50 H94" initial={false} animate={on ? { y: [-32, 32, 0], opacity: 1 } : { y: -32, opacity: 0 }} transition={{ duration: 1.8, ease: 'easeInOut' }} />
+        )}
+        {step === 2 && (
+          <motion.path
+            d="M58 40 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M58 26 v5 M58 49 v5 M44 40 h5 M67 40 h5"
+            initial={false}
+            animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 1.6 }}
+            transition={t}
+          />
+        )}
+        {step === 3 &&
+          [[50, 38], [59, 43], [62, 52], [57, 61], [47, 62]].map(([x, y], i) => (
+            <motion.circle key={i} cx={x} cy={y} r="2.6" fill="currentColor" stroke="none" initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0 }} transition={{ duration: 0.4, delay: on ? 0.3 + i * 0.14 : 0, ease: EASE }} />
+          ))}
+        {step === 4 && (
+          <motion.circle cx="50" cy="50" r="41" strokeWidth="3.4" initial={false} animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 } as never} transition={{ duration: 1.2, ease: EASE }} />
+        )}
+      </g>
+      <circle cx="44" cy="43" r="3" className="fill-paper" />
     </svg>
   );
 }
 
 export default function PatientJourney() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-20%' });
-  const [active, setActive] = useState(0);
-  const paused = useRef(false);
-
-  // Gently auto-advance the highlight once the section is in view.
-  useEffect(() => {
-    if (!inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => {
-      if (!paused.current) setActive((a) => (a + 1) % journeySteps.length);
-    }, 2600);
-    return () => clearInterval(id);
-  }, [inView]);
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 110, damping: 30 });
+  const [reached, setReached] = useState(-1);
+  useMotionValueEvent(scrollYProgress, 'change', (p) => setReached(Math.floor(p * journeySteps.length + 0.35) - (p <= 0.01 ? 1 : 0)));
 
   return (
-    <section className="relative overflow-hidden bg-alt py-16 sm:py-20 md:py-28 lg:py-36">
-      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-30 [mask-image:radial-gradient(90%_70%_at_50%_20%,black,transparent_80%)]" />
+    <section className="relative overflow-hidden bg-alt py-20 md:py-28 lg:py-36">
       <div className="container-p relative">
         <SectionHeading
           title={
             <>
-              From first visit to
-              <br />
-              <span className="font-display italic text-accent">restored vision.</span>
+              From first visit to lasting care.
             </>
           }
-          subtitle="A calm, considered path — five thoughtful steps designed entirely around you."
+          subtitle="Five unhurried steps, so you always know what happens next."
         />
 
-        {/* ── Desktop horizontal timeline ── */}
-        <div ref={ref} className="mt-20 hidden lg:block">
-          <div className="relative">
-            {/* base rail */}
-            <div className="absolute inset-x-0 top-8 h-px bg-line-strong" />
-            {/* animated progress rail */}
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-              style={{ transformOrigin: 'left' }}
-              className="absolute inset-x-0 top-8 h-px bg-accent"
-            />
+        <ol ref={ref} className="relative mt-14 grid gap-10 lg:grid-cols-5 lg:gap-6">
+          {/* rail: down the side on small screens, across on large */}
+          <span aria-hidden className="absolute bottom-10 left-[35px] top-4 w-px bg-line-strong lg:hidden" />
+          <motion.span aria-hidden style={{ scaleY: drawn }} className="absolute bottom-10 left-[35px] top-4 w-px origin-top bg-accent lg:hidden" />
+          <span aria-hidden className="absolute left-[48px] right-[12%] top-12 hidden h-px bg-line-strong lg:block" />
+          <motion.span aria-hidden style={{ scaleX: drawn }} className="absolute left-[48px] right-[12%] top-12 hidden h-px origin-left bg-accent lg:block" />
 
-            <div className="grid grid-cols-5 gap-6">
-              {journeySteps.map((s, i) => {
-                const on = active === i;
-                return (
-                  <Reveal key={s.n} delay={0.15 + i * 0.12}>
-                    <div
-                      onMouseEnter={() => {
-                        paused.current = true;
-                        setActive(i);
-                      }}
-                      onMouseLeave={() => (paused.current = false)}
-                      className="group flex cursor-default flex-col items-center px-1 text-center"
-                    >
-                      {/* node */}
-                      <div className="relative z-10 mb-6">
-                        <motion.span
-                          animate={{ scale: on ? 1.08 : 1 }}
-                          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                          className={`relative flex h-16 w-16 items-center justify-center rounded-xl border transition-colors duration-500 ${
-                            on ? 'border-accent bg-bright text-accent shadow-atlas-sm' : 'border-line bg-bright text-fg-soft'
-                          }`}
-                        >
-                          <Icon i={i} />
-                        </motion.span>
-                        <span
-                          className={`absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[0.7rem] font-semibold transition-colors duration-500 ${
-                            on ? 'bg-accent text-white' : 'bg-alt text-fg-soft'
-                          }`}
-                        >
-                          {i + 1}
-                        </span>
-                      </div>
-                      <h3 className="font-display text-xl font-normal text-fg">{s.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-fg/70">{s.text}</p>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* ── Mobile vertical timeline ── */}
-        <div className="mt-14 lg:hidden">
-          <div className="relative border-l border-line-strong pl-8">
-            {journeySteps.map((s, i) => (
-              <Reveal key={s.n} delay={i * 0.08}>
-                <div className="relative pb-9 last:pb-0">
-                  <span className="absolute -left-[45px] flex h-8 w-8 items-center justify-center rounded-lg border border-accent bg-bright text-accent">
-                    <Icon i={i} className="h-4 w-4" />
-                  </span>
-                  <span className="atlas-label atlas-label-accent">Step {i + 1}</span>
-                  <h3 className="mt-1.5 font-display text-2xl font-medium text-fg">{s.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-fg-soft">{s.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+          {journeySteps.map((s, i) => (
+            <li key={s.n} className="relative grid grid-cols-[72px_1fr] gap-5 lg:block">
+              <div className="h-[72px] w-[72px] lg:h-24 lg:w-24">
+                <VisitEye step={i} on={i <= reached} />
+              </div>
+              <div className="lg:mt-6">
+                <h3 className="font-display text-2xl leading-snug text-fg">
+                  {i + 1}. {s.title}
+                </h3>
+                <p className="mt-2 max-w-md text-base leading-relaxed text-fg-soft">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

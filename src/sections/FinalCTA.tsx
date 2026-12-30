@@ -2,10 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { Theme } from '@astryxdesign/core/theme';
-import { neutralTheme } from '@astryxdesign/theme-neutral/built';
+import { themes, defaultThemeSlug } from '@/astryx-themes';
 import { clinic } from '@/lib/content';
 import BrandButton from '@/components/ui/BrandButton';
-import { RevealText } from '@/components/ui/Reveal';
+import { FocusIn } from '@/components/ui/Reveal';
+import { scrollToId } from '@/lib/scroll';
 
 const PhoneIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -19,46 +20,63 @@ const WhatsAppIcon = (
   </svg>
 );
 
-function scrollToBook() {
-  const el = document.querySelector('#book');
-  const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
-  if (el && lenis) lenis.scrollTo(el, { duration: 1.4 });
-  else el?.scrollIntoView({ behavior: 'smooth' });
-}
+// Drawn inwards from the rim; lengths vary so the pupil edge looks grown, not ruled.
+const fibres = Array.from({ length: 144 }, (_, i) => {
+  const a = (i / 144) * Math.PI * 2;
+  const inner = 132 + ((i * 37) % 11) * 2.2;
+  const bend = (((i * 53) % 7) - 3) * 0.006;
+  const p = (r: number, t: number) => `${(200 + Math.cos(t) * r).toFixed(2)} ${(200 + Math.sin(t) * r).toFixed(2)}`;
+  return { d: `M${p(186, a)} Q${p(160, a + bend)} ${p(inner, a)}`, accent: i % 9 === 0 };
+});
 
 export default function FinalCTA() {
   return (
-    <section className="force-dark relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-alt">
+    <section className="force-dark relative flex min-h-[92svh] py-24 items-center justify-center overflow-hidden bg-alt">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgb(24_31_36),rgb(12_17_20))]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-30 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent_80%)]" />
 
-      {/* engraved iris target — slow rotation */}
-      <motion.div
-        initial={{ scale: 0.8, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[112vmin] w-[112vmin] -translate-x-1/2 -translate-y-1/2"
-      >
-        <svg viewBox="0 0 400 400" className="h-full w-full animate-[spin_90s_linear_infinite] text-fg" fill="none">
-          {[196, 150, 104, 60].map((r, i) => (
-            <circle key={r} cx="200" cy="200" r={r} stroke="currentColor" strokeOpacity={0.12 + i * 0.03} strokeWidth="1" />
+      {/* an iris, fibre by fibre, opening around the words */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <motion.svg
+          viewBox="0 0 400 400"
+          initial="shut"
+          whileInView="open"
+          viewport={{ once: true, amount: 0.3 }}
+          className="h-[215vmin] w-[215vmin] shrink-0 text-fg md:h-[128vmin] md:w-[128vmin]"
+          fill="none"
+        >
+          <circle cx="200" cy="200" r="196" stroke="currentColor" strokeOpacity="0.28" />
+          <circle cx="200" cy="200" r="188" stroke="currentColor" strokeOpacity="0.14" />
+          {fibres.map((f, i) => (
+            <motion.path
+              key={i}
+              d={f.d}
+              className={f.accent ? 'text-accent' : ''}
+              stroke="currentColor"
+              strokeOpacity={f.accent ? 0.5 : 0.22}
+              strokeWidth="1"
+              strokeLinecap="round"
+              variants={{ shut: { pathLength: 0 }, open: { pathLength: 1 } } as never}
+              transition={{ duration: 1.6, delay: (i % 12) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+            />
           ))}
-          <circle cx="200" cy="200" r="150" className="text-accent" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 10" />
-          {Array.from({ length: 72 }).map((_, i) => {
-            const a = (i / 72) * Math.PI * 2;
-            const f = (n: number) => n.toFixed(2);
-            return <line key={i} x1={f(200 + Math.cos(a) * 196)} y1={f(200 + Math.sin(a) * 196)} x2={f(200 + Math.cos(a) * (i % 6 === 0 ? 184 : 190))} y2={f(200 + Math.sin(a) * (i % 6 === 0 ? 184 : 190))} stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />;
-          })}
-        </svg>
-      </motion.div>
+          <motion.circle
+            cx="200"
+            cy="200"
+            r="128"
+            className="text-accent"
+            stroke="currentColor"
+            strokeOpacity="0.55"
+            strokeWidth="1.4"
+            variants={{ shut: { scale: 0.35 }, open: { scale: 1 } }}
+            transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </motion.svg>
+      </div>
 
       <div className="container-p relative z-10 text-center">
-        <h2 className="font-display text-4xl font-normal leading-[1.05] tracking-tight text-fg md:text-6xl lg:text-7xl">
-          <RevealText text="Protect your vision." className="block" />
-          <span className="mt-2 block font-display italic text-accent">
-            <RevealText text="Trust retina experts." delay={0.2} />
-          </span>
+        <h2 className="text-balance font-display text-[2.7rem] font-normal leading-[1.08] tracking-tight text-fg md:text-6xl lg:text-7xl">
+          <FocusIn>Protect your vision.</FocusIn>
+          <FocusIn delay={0.25} className="mt-1 italic text-accent">Trust retina experts.</FocusIn>
         </h2>
 
         <motion.div
@@ -66,10 +84,10 @@ export default function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <Theme theme={neutralTheme} mode="dark">
-            <BrandButton size="lg" onClick={scrollToBook}>
+          <Theme theme={themes[defaultThemeSlug]} mode="dark">
+            <BrandButton size="lg" onClick={() => scrollToId('#book')}>
               Book Appointment
             </BrandButton>
             <BrandButton variant="secondary" size="lg" href={clinic.phoneHref} icon={PhoneIcon}>

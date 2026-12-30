@@ -13,7 +13,9 @@ export const clinic = {
   phone: '+91 78748 89197',
   phoneHref: 'tel:+917874889197',
   whatsapp: 'https://wa.me/917874889197',
-  email: 'appointments@unnatiretina.clinic', // TODO: replace with real email
+  // TODO: add the clinic's real address. Left empty, the site hides the email row
+  // rather than send patients to a mailbox nobody owns.
+  email: '',
   addressLine: 'Ahmedabad, Gujarat, India',
   hours: 'Mon – Sat · 10:00 AM – 7:00 PM',
   mapEmbed:
@@ -102,7 +104,7 @@ export const conditions: Condition[] = [
     name: 'Macular Hole',
     short: 'A small break in the central retina.',
     description:
-      'A tiny full-thickness defect at the fovea distorts central vision. Micro-incision vitrectomy closes the hole with excellent success rates.',
+      'A tiny full-thickness defect at the fovea distorts central vision. Micro-incision vitrectomy is used to close the hole.',
     signs: ['Central blur or blind spot', 'Distorted straight lines', 'Reading difficulty'],
     accent: '#A66BFF',
   },
@@ -169,7 +171,7 @@ export const technology = [
   {
     id: 'octa',
     name: 'OCT Angiography',
-    full: 'FA / OCT-A',
+    full: 'Angiography (FA and OCT-A)',
     blurb: 'Dye and dye-free mapping of retinal blood flow, layer by layer.',
   },
 ];
@@ -186,16 +188,7 @@ export const journeySteps = [
   { n: '02', title: 'Advanced Retina Imaging', text: 'OCT, fundus and wide-field scans capture your retina in stunning detail.' },
   { n: '03', title: 'Precise Diagnosis', text: 'Layer-by-layer analysis pinpoints the cause with clarity and confidence.' },
   { n: '04', title: 'Personalised Treatment', text: 'A plan shaped around your vision, your life and your goals.' },
-  { n: '05', title: 'Vision Recovery', text: 'Ongoing care and monitoring to protect your sight for the long term.' },
-];
-
-export const timelineStages = [
-  { title: 'Healthy Retina', text: 'A baseline of clear, vibrant vision worth protecting.' },
-  { title: 'Early Detection', text: 'Subtle changes spotted before symptoms ever appear.' },
-  { title: 'Advanced Imaging', text: 'Micron-level scans reveal the full picture.' },
-  { title: 'Timely Treatment', text: 'The right intervention, at the right moment.' },
-  { title: 'Vision Preservation', text: 'Sight protected and quality of life restored.' },
-  { title: 'Long-term Eye Health', text: 'A partnership that guards your vision for years to come.' },
+  { n: '05', title: 'Follow-up Care', text: 'Ongoing care and monitoring to protect your sight for the long term.' },
 ];
 
 export const testimonials = [

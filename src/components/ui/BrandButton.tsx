@@ -51,6 +51,7 @@ export default function BrandButton({
   width,
 }: Props) {
   const resolvedLabel = label ?? (typeof children === 'string' ? children : '');
+  const touch = size === 'sm' ? 'min-h-[44px]' : 'min-h-[48px]';
   const extraRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
 
   return (
@@ -59,7 +60,7 @@ export default function BrandButton({
       variant={variant}
       size={size}
       type={type}
-      className={className}
+      className={`${touch} ${isIconOnly ? '' : 'px-5'} text-[0.95rem] transition-[transform,background-color,box-shadow] duration-200 ease-out-strong active:scale-[0.97] ${className ?? ''}`}
       href={href}
       target={target}
       rel={extraRel}

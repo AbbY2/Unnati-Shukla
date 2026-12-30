@@ -1,30 +1,28 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
-import { ReactNode, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { ReactNode } from 'react';
 
-// Fade + rise reveal on scroll into view.
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** Quiet supporting entrance for grouped content. */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 18,
   className = '',
-  once = true,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
-  once?: boolean;
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once, margin: '-10% 0px -10% 0px' });
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -32,43 +30,29 @@ export function Reveal({
   );
 }
 
-// Word-by-word cinematic text reveal.
-export function RevealText({
-  text,
-  className = '',
-  wordClassName = '',
+/**
+ * The clinic's own entrance: words arrive out of focus and resolve, the way
+ * sight does when a lens is set right. Used for headings only.
+ */
+export function FocusIn({
+  children,
   delay = 0,
-  stagger = 0.045,
+  className = '',
 }: {
-  text: string;
-  className?: string;
-  wordClassName?: string;
+  children: ReactNode;
   delay?: number;
-  stagger?: number;
+  className?: string;
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-12% 0px' });
-  const words = text.split(' ');
+  const clear = { opacity: 1, filter: 'blur(0px)' };
   return (
-    <span ref={ref} className={className} aria-label={text}>
-      {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
-          <motion.span
-            aria-hidden
-            className={`inline-block ${wordClassName}`}
-            initial={{ y: '110%' }}
-            animate={inView ? { y: '0%' } : { y: '110%' }}
-            transition={{
-              duration: 0.8,
-              delay: delay + i * stagger,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            {w}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
-      ))}
-    </span>
+    <motion.span
+      initial={{ opacity: 0, filter: 'blur(14px)' }}
+      whileInView={clear}
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      transition={{ duration: 1.1, delay, ease: EASE }}
+      className={`block ${className}`}
+    >
+      {children}
+    </motion.span>
   );
 }

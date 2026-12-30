@@ -3,11 +3,12 @@
 import { clinic, socials, doctor } from '@/lib/content';
 
 const nav = [
-  { label: 'Journey', href: '#journey' },
+  { label: 'How sight works', href: '#journey' },
+  { label: 'Your specialist', href: '#specialist' },
   { label: 'Conditions', href: '#conditions' },
   { label: 'Technology', href: '#technology' },
-  { label: 'Specialist', href: '#specialist' },
-  { label: 'Book', href: '#book' },
+  { label: 'Location', href: '#location' },
+  { label: 'Book an appointment', href: '#book' },
 ];
 
 // Icon links — recognisable brand marks
@@ -47,7 +48,6 @@ const iconSocials = [
 export default function Footer() {
   return (
     <footer className="force-dark relative overflow-hidden border-t border-line bg-alt pt-20">
-      <div aria-hidden className="pointer-events-none absolute inset-0 grid-atlas opacity-20" />
       <div className="container-p relative">
         <div className="grid gap-12 pb-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -61,19 +61,22 @@ export default function Footer() {
             </div>
             <p className="mt-6 font-display text-lg text-fg">{doctor.name}</p>
             <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-fg-soft">
-              {doctor.role} · Advanced retina care in {clinic.city} — protecting and
-              restoring vision with precision and compassion.
+              {doctor.role} · Advanced retina care in {clinic.city} — protecting
+              vision with precision and compassion.
             </p>
             <p className="mt-6 text-sm text-fg-soft">{clinic.addressLine}</p>
             <p className="text-sm text-fg-soft">{clinic.hours}</p>
+            <a href={clinic.phoneHref} className="mt-3 inline-flex min-h-[44px] items-center font-display text-xl text-fg transition-colors hover:text-accent">
+              {clinic.phone}
+            </a>
           </div>
 
           <div>
-            <h4 className="atlas-label">Explore</h4>
-            <ul className="mt-5 space-y-3">
+            <h2 className="text-base font-medium text-fg">Explore</h2>
+            <ul className="mt-3">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="text-sm text-fg/75 transition hover:text-accent">
+                  <a href={n.href} className="inline-flex min-h-[40px] items-center text-[0.95rem] text-fg/80 transition-colors hover:text-accent">
                     {n.label}
                   </a>
                 </li>
@@ -82,7 +85,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="atlas-label">Connect</h4>
+            <h2 className="text-base font-medium text-fg">Connect</h2>
 
             {/* Icon links */}
             <div className="mt-5 flex gap-3">
@@ -93,7 +96,6 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  data-cursor="hover"
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg/85 transition duration-300 ease-out-strong hover:-translate-y-0.5 hover:border-accent hover:text-accent"
                 >
                   {s.icon}
@@ -103,7 +105,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-xs text-fg-soft sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-center text-sm text-fg-soft sm:flex-row sm:text-left md:pr-24">
           <p>© {new Date().getFullYear()} {clinic.name}. All rights reserved.</p>
           <p>Medical information is educational and not a substitute for professional advice.</p>
         </div>

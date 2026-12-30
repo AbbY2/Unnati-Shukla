@@ -23,30 +23,41 @@ Light is the default (a plate printed on paper); dark is the lamp-lit specimen p
 **Discipline:** one accent owns "what is alive" (traced vessel, active step, primary action). `--signal` is reserved for genuine urgency and used sparingly. No gradient text; no glass-as-decoration; no per-item rainbow accents.
 
 ## Type
-- **Display:** Spectral (serif, self-hosted via Bunny) → `--font-display`. Emphasis is **serif italic in accent**, never gradient text.
+- **Display:** Spectral (serif, self-hosted via Bunny) → `--font-display`. Emphasis is **serif italic in accent**, never gradient text, and only in the hero, the simulator and the close. Used on every heading it becomes a template.
 - **UI/body:** Be Vietnam Pro (brand) → `--font-sans`.
 - **Labels/annotations:** Spline Sans Mono → `--font-mono`, via `.atlas-label` (uppercase, 0.24em tracking) — the specimen/measurement register.
 
 ## Materials & components
-- `.plate` / `.plate-raised` — paper cards; elevation declared once (hairline border at rest, ink shadow on hover). The legacy `.glass`/`.glass-strong` classes alias these so the whole site inherits the world.
-- `.plate-ink` — deep-ink specimen plate.
-- `.grid-atlas` / `.grid-atlas-fine` — the atlas's own **measurement canvas** (the one justified grid overlay; a raise from the emission-rail challenger), always masked/low-opacity.
-- `.atlas-label` — mono specimen labels; registration corner-marks on plates.
-- Astryx (`BrandButton`, `TextInput`, `TextArea`) themed to the accent + Be Vietnam Pro via unlayered overrides in `globals.css`.
+- `.plate` / `.plate-raised`: paper cards, elevation declared once.
+- `.grid-atlas`: the measurement canvas behind the hero plate only, masked and low opacity.
+- `.atlas-label`: mono labels, used **on figures only**. No kicker labels above headings.
+- Figures (`src/components/atlas/`): `EyeSection` (shared, anatomically placed eye: fovea on the visual axis, optic nerve nasal and below, light enters at the cornea), `EyePlate` (hero), `FundusFigure` (one distinct finding per condition), `InstrumentFigure` (what each instrument does), `ReadingScene` (simulator).
+- Astryx: `BrandButton`, `TextInput`, `TextArea`, `SegmentedControl`. Import the theme from `src/astryx-themes.ts`. `<Theme mode="light">` pins its wrapper to light, so `globals.css` sets `color-scheme: dark` on it under `.dark`.
+- Dark sections use `.force-dark`; Astryx controls inside one also need a nested `<Theme mode="dark">`.
 - Icons: hand-drawn SVG linework (`currentColor`), one stroke weight.
 
-## Motion (the user asked for more)
-- **Hero:** `AtlasEye` — an engraved eye cross-section whose structure draws itself (`draw-in` on `pathLength=1` paths), retinal vessels trace in accent, a scan-line sweeps, the fovea blinks, labels rise. (`src/components/atlas/AtlasEye.tsx`.)
-- Scroll-driven inward "journey" tunnel; count-up stat ledger; vessel-tracing fundus; hover scan-sweeps on instrument plates; marquee testimonials; slow engraved iris target on the close.
-- Keyframes in `globals.css` (`draw-in`, `scan-x`, `atlas-float`, `blink-dot`); eased with `ease-out-strong`. All respect `prefers-reduced-motion`.
+## Motion
+One idea: **a ray of light is followed through the page**, and headings come into focus the way sight clears.
+- **Hero:** the eye draws itself, rays converge on the fovea, a signal leaves along the optic nerve. Text entrances are CSS (`.focus-in`, `.rise-in`), so they never wait for JavaScript.
+- **Journey:** a sticky section where scroll moves a camera through the eye across six clickable stages.
+- **Headings:** `FocusIn` (blur to sharp, once) only where the section is about seeing: hero, retina story, simulator, close. Other headings are still; their figure is the entrance.
+- **Warning signs** (`WarningView`): floaters, flashes and the curtain, seen from inside the eye. Flashes stay far below three per second.
+- **Interactive figures:** condition finding/goal toggle, simulator divider, OCT scan line. Each demonstrates itself once, then waits for the visitor.
+- **Loops** run only on screen (`.live-figure[data-live]`) and explain function; none is decoration.
+- **Rules:** the resting state of every figure is the finished drawing; figures that count render the true number by default; reduced motion shows finished states; never branch rendered markup on `useReducedMotion` (it breaks hydration), hide with `motion-reduce:` instead; never observe an element that is itself fully clipped, observe its frame.
+- No custom cursor.
 
 ## Browser surfaces
 Selection, scrollbar, focus ring themed from the palette (`globals.css`).
 
 ## Responsive
-Mobile-first stacking across all 15 sections (verified at 375px and desktop): hero two-column → stacked; condition/tech grids → single column; booking stepper condenses to numerals; horizontal rails scroll.
+Checked on the production build at 320, 375, 768, 1280, 1440 and 1920 px wide and 812×375 landscape, with no horizontal overflow.
+- Phones: text first in the hero; a fixed Call / WhatsApp / Book bar that steps aside for the booking form; conditions become an accordion.
+- `short:` variant (low landscape windows) puts the journey side by side. It is a plugin variant because a raw entry in `screens` disables all `max-*` variants.
+- Touch targets are at least 44px; form fields are 48px with 16px text so iOS does not zoom.
 
 ## Honest risks / to replace before launch
 - Measurement grid is a known generated-UI signature; here it is world-core (a measurement surface) and kept subtle — revisit if it ever reads as decoration.
-- Client assets still pending (see PRODUCT.md): real email, confirmed map, hero/clinic photography, stat/testimonial sign-off. Doctor portrait (`/public/doctor.jpg`) is present.
+- Client assets still pending (see PRODUCT.md). The portrait (`/public/doctor.jpg`) is only 171×227px, so it is shown small on purpose.
+- Medical wording and the condition illustrations need review by the clinic.
 - The old 3D particle-eye components (`src/components/three/*`) are now unused (kept on disk, not bundled).

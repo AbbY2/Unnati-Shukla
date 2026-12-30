@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
 const config: Config = {
   darkMode: 'class',
@@ -87,7 +88,11 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Phones held sideways, very low windows. A variant, not a `screens` entry:
+    // a raw screen there switches off every max-* variant.
+    plugin(({ addVariant }) => addVariant('short', '@media (max-height: 560px) and (orientation: landscape)')),
+  ],
 };
 
 export default config;

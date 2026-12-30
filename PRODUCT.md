@@ -22,7 +22,7 @@ Patients in Gujarat (Ahmedabad, Gandhinagar, Vadodara, Nadiad and beyond) facing
 - Hours: Mon–Sat · 10:00–19:00 · Ahmedabad, Gujarat
 
 ## Primary actions
-Book Appointment (multi-step booking flow) · Call +91 78748 89197 · WhatsApp.
+Book Appointment (four steps, then a prefilled WhatsApp message the patient sends; there is no booking server and the site stores nothing) · Call +91 78748 89197 · WhatsApp.
 
 ## Content pillars (must survive any redesign)
 Hero → the retina/vision story → Dr. Unnati (credentials, timeline) → conditions treated (8) → diagnostic technology (6) → care journey (5 steps) → vision simulator (empathy) → testimonials → locations/hours → booking → final CTA.
@@ -37,4 +37,4 @@ Hero → the retina/vision story → Dr. Unnati (credentials, timeline) → cond
 - Trust-forward medical identity; current accent is medical blue (#0e4d92). Per-condition accent hues (cyan/violet/green) exist in data.
 
 ## Placeholders to replace before launch (client to supply)
-Real clinic email · real doctor photo (`public/doctor.jpg`) · hero video/footage · confirmed map location/address · confirmation of stats & testimonials.
+Real clinic email (hidden until supplied) · doctor portrait at least 1200px wide (current file is 171×227px) · full street address and confirmed map pin · confirmation that the statistics and the five named testimonials are genuine · clinic review of the medical wording.

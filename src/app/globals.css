@@ -22,6 +22,15 @@
   --font-family-heading: var(--font-sans), system-ui, sans-serif;
   --radius-field: 12px;
 }
+/* On ink, the button carries the luminous blue with ink lettering */
+.dark [data-astryx-theme],
+.force-dark [data-astryx-theme] {
+  /* <Theme mode="light"> pins its wrapper to light, which left secondary
+     buttons and segmented controls dark-on-dark */
+  color-scheme: dark;
+  --color-accent: #8ecef7;
+  --color-on-accent: #11171b;
+}
 
 /* ── LIGHT = default: a plate printed on warm ivory ── */
 :root,
@@ -46,7 +55,6 @@
   --hairline: var(--line);
   --ring: #0e4d92;
 
-  --font-display: var(--font-display), Georgia, serif;
 }
 
 /* ── DARK = lamp-lit specimen plate (dramatic sections + toggle) ── */
@@ -72,7 +80,6 @@
   --hairline: var(--line);
   --ring: #65b6f0;
 
-  --font-display: var(--font-display), Georgia, serif;
 }
 
 * {
@@ -86,10 +93,31 @@ html {
 }
 
 body {
+  /* room for the phone action bar */
+  padding-bottom: calc(var(--action-bar, 0px) + env(safe-area-inset-bottom, 0px));
   background-color: rgb(var(--page));
   color: rgb(var(--fg));
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
+}
+
+/* Spectral ships in regular and medium; never let a heading fall to faux bold */
+:where(h1, h2, h3, h4) {
+  font-weight: 400;
+}
+
+/* First-screen entrances are CSS, so they never wait for JavaScript */
+.focus-in {
+  animation: focus-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes focus-in {
+  from { opacity: 0; filter: blur(14px); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
 }
 
 /* Lenis */
@@ -187,8 +215,8 @@ html {
   .atlas-label {
     font-family: var(--font-mono), ui-monospace, monospace;
     text-transform: uppercase;
-    letter-spacing: 0.24em;
-    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
     font-weight: 500;
     color: rgb(var(--fg-soft));
   }
@@ -239,8 +267,8 @@ html {
   }
   /* Self-drawing linework: set --len via JS/inline to the path length */
   .draw-path {
-    stroke-dasharray: var(--len, 1);
-    stroke-dashoffset: var(--len, 1);
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.04;
   }
 }
 
@@ -250,46 +278,112 @@ html {
     stroke-dashoffset: 0;
   }
 }
-@keyframes scan-x {
-  0%,
-  100% {
-    transform: translateX(-46%);
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateX(46%);
-  }
+/* A pulse of signal travelling once along a stroke (pathLength = 1) */
+.signal-pulse {
+  stroke-dasharray: 0.12 1.3;
+  stroke-dashoffset: 0.13;
+  animation: signal-pulse 2.2s cubic-bezier(0.45, 0, 0.3, 1) 3;
 }
-@keyframes atlas-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-@keyframes blink-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
+@keyframes signal-pulse {
+  to {
+    stroke-dashoffset: -1.05;
   }
 }
 
+/* ── Instrument figures: each loops while on screen, rests finished ── */
+.live-figure[data-live='false'] * {
+  animation-play-state: paused !important;
+}
+.live-figure * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.live-figure .fig-oct-beam,
+.live-figure .fig-probe-l,
+.live-figure .fig-probe-r {
+  transform-box: view-box;
+}
+.fig-oct-reveal { animation: fig-reveal 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.fig-oct-beam { opacity: 0; animation: fig-beam 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes fig-reveal {
+  0% { clip-path: inset(-10% 100% -10% 0); }
+  45%, 100% { clip-path: inset(-10% 0 -10% 0); }
+}
+@keyframes fig-beam {
+  0% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(224px); opacity: 1; }
+  50%, 100% { transform: translateX(224px); opacity: 0; }
+}
+.fig-develop { animation: fig-develop 6s ease-out infinite; }
+.fig-flash { animation: fig-flash 6s ease-out infinite; }
+@keyframes fig-develop {
+  0%, 8% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+@keyframes fig-flash {
+  0% { opacity: 0; }
+  6% { opacity: 0.4; }
+  34%, 100% { opacity: 0; }
+}
+/* backwards, not both: once stopped, spots rest visible */
+.fig-spot { opacity: 0.85; animation: fig-spot 5s ease-out infinite backwards; }
+@keyframes fig-spot {
+  0% { opacity: 0; transform: scale(0.2); }
+  6%, 88% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+.fig-probe-l { animation: fig-probe-l 5s ease-in-out infinite; }
+.fig-probe-r { animation: fig-probe-r 5s ease-in-out infinite; }
+@keyframes fig-probe-l { 50% { transform: translate(3px, 3px); } }
+@keyframes fig-probe-r { 50% { transform: translate(-4px, 2px); } }
+.fig-debris { animation: fig-debris 3.6s cubic-bezier(0.5, 0, 0.8, 0.5) infinite; }
+@keyframes fig-debris {
+  0% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 1; transform: translate(0, 0); }
+  90%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+.fig-widen { animation: fig-widen 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes fig-widen {
+  0%, 15% { transform: scale(0.26, 0.42); }
+  60%, 100% { transform: scale(1); }
+}
+.fig-flow { stroke-dasharray: 16 84; animation: fig-flow 2.4s linear infinite; }
+@keyframes fig-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.fig-flow-slow { stroke-dasharray: 7 200; stroke-dashoffset: 8; animation: fig-flow-out 5.5s linear infinite; }
+@keyframes fig-flow-out {
+  from { stroke-dashoffset: 8; }
+  60%, 100% { stroke-dashoffset: -104; }
+}
+
+/* ── Vision simulator ── */
+.sim-drift { animation: sim-drift 11s ease-in-out infinite alternate; }
+@keyframes sim-drift {
+  from { transform: translate(-14px, -8px); }
+  to { transform: translate(18px, 14px); }
+}
+.sim-breathe { transform-box: fill-box; transform-origin: center; animation: sim-breathe 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes sim-breathe { from { transform: scale(0.2); opacity: 0; } }
+.sim-curtain { animation: sim-curtain 2.4s cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes sim-curtain { from { transform: translateY(-420px); } }
+
+/* Anchored sections clear the fixed bar */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -299,4 +393,82 @@ html {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (max-width: 767px) {
+  :root { --action-bar: 68px; }
+}
+@keyframes fovea-land {
+  from { transform: scale(0); }
+  55% { transform: scale(1.7); }
+}
+
+/* Range inputs: a measured scale with a proper handle */
+.atlas-range {
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+.atlas-range:active { cursor: grabbing; }
+.atlas-range-y {
+  writing-mode: vertical-lr;
+  width: 44px;
+  height: 84%;
+  max-height: 380px;
+  touch-action: none;
+}
+.atlas-range::-webkit-slider-runnable-track { width: 2px; margin: 0 auto; background: var(--line-strong); }
+.atlas-range::-moz-range-track { width: 2px; background: var(--line-strong); }
+.atlas-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  margin-left: -19px;
+  border-radius: 50%;
+  border: 3px solid rgb(var(--bright));
+  background: rgb(var(--accent));
+  box-shadow: var(--ink-shadow-sm);
+}
+.atlas-range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgb(var(--bright));
+  background: rgb(var(--accent));
+}
+
+/* The journey's camera crops the drawing; let it dissolve rather than cut */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* 16px stops iOS zooming the page when a field takes focus */
+#book input,
+#book textarea {
+  font-size: 1rem;
+}
+#book :has(> input) {
+  height: 48px;
+}
+
+[role='radiogroup'] {
+  height: auto;
+}
+[role='radiogroup'] [role='radio'] {
+  height: auto;
+  min-height: 44px;
+}
+
+/* Segmented controls: the chosen segment must read at a glance on ink */
+.dark [role='radio'][aria-checked='true'] {
+  background-color: #3b4852;
+}
+@media (max-width: 350px) {
+  [role='radiogroup'] [role='radio'] {
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
 }
