@@ -5,7 +5,7 @@ import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import './globals.css';
 import { Theme } from '@astryxdesign/core/theme';
-import { themes, defaultThemeSlug } from '@/astryx-themes';
+import { brandTheme } from '@/lib/astryx-brand-theme';
 import { beVietnamPro } from './fonts';
 import { clinic, doctor } from '@/lib/content';
 import SmoothScroll from '@/components/providers/SmoothScroll';
@@ -92,7 +92,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Theme theme={themes[defaultThemeSlug]} mode="light">
+        <Theme theme={brandTheme} mode="light">
           <ThemeProvider>
             <ScrollProgress />
             <CustomCursor />
