@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/Section';
 
+// framer-motion 11's SVG `pathLength` type omits `number` under React 19 + TS 5.7
+// (upstream typing quirk); the runtime accepts numbers as it always has.
+const vesselHidden = { pathLength: 0, opacity: 0 } as const;
+const vesselShown = { pathLength: 1, opacity: 0.9 } as const;
+
 type Phase = 'idle' | 'scanning' | 'mapping' | 'analyzing' | 'complete';
 
 const phaseCopy: Record<Phase, string> = {
@@ -88,8 +93,8 @@ export default function AIRetinaScan() {
                     <motion.path
                       key={i}
                       d={d}
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={showVessels ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
+                      initial={vesselHidden as never}
+                      animate={(showVessels ? vesselShown : vesselHidden) as never}
                       transition={{ duration: 1.1, delay: i * 0.12 }}
                     />
                   ))}

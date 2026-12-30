@@ -75,8 +75,8 @@ export default function Doctor() {
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={inView ? { pathLength: 1 } : {}}
+                initial={{ pathLength: 0 } as never}
+                animate={(inView ? { pathLength: 1 } : {}) as never}
                 transition={{ duration: 2, delay: 0.6 }}
               />
             </svg>

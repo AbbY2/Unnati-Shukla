@@ -93,8 +93,8 @@ export default function WhyRetina() {
                 strokeWidth={i % 2 ? 3 : 4.2}
                 strokeLinecap="round"
                 filter="url(#vglow)"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={inView ? { pathLength: 1, opacity: 0.9 } : {}}
+                initial={{ pathLength: 0, opacity: 0 } as never}
+                animate={(inView ? { pathLength: 1, opacity: 0.9 } : {}) as never}
                 transition={{ duration: 1.6, delay: 0.2 + i * 0.13, ease: 'easeInOut' }}
               />
             ))}
