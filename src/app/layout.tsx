@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+// Astryx base + component styles first, then our globals so our Tailwind
+// preflight and cinematic styles win the base cascade.
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
 import './globals.css';
+import { Theme } from '@astryxdesign/core/theme';
+import { themes, defaultThemeSlug } from '@/astryx-themes';
 import { beVietnamPro } from './fonts';
 import { clinic, doctor } from '@/lib/content';
 import SmoothScroll from '@/components/providers/SmoothScroll';
@@ -75,17 +81,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={beVietnamPro.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="light"
+      className={beVietnamPro.variable}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ThemeProvider>
-          <ScrollProgress />
-          <CustomCursor />
-          <SmoothScroll>{children}</SmoothScroll>
-        </ThemeProvider>
+        <Theme theme={themes[defaultThemeSlug]} mode="light">
+          <ThemeProvider>
+            <ScrollProgress />
+            <CustomCursor />
+            <SmoothScroll>{children}</SmoothScroll>
+          </ThemeProvider>
+        </Theme>
       </body>
     </html>
   );
